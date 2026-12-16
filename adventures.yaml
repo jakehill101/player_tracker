@@ -537,3 +537,89 @@ adventures:
           items:
             - Evergreen holly sprig
         is_end: true
+
+  snow_fight:
+    name: Snow in the Courtyard
+    description: The camp children have started a snow fight with the Warders, and Totta is taking bets.
+    start_node: intro
+    nodes:
+      intro:
+        text: >-
+          A snowball hits Tidwald on the back of the head as he crosses the
+          courtyard. A dozen children from the camp are behind a wall of snow by the
+          woodpile, with a shirt on a stick for a flag. Tidwald and two other
+          Warders start packing snow. Totta sits on the steps of the Wyrm's Head
+          with his stick across his knees. "Flag wins it," he says. "I'm taking
+          bets."
+        choices:
+          - label: Join the Warders
+            next: warders
+          - label: Join the children
+            next: children
+          - label: Bet a silver on the children (1 sp)
+            next: bet
+            requirement:
+              gold: 0.1
+          - label: Take command of the Warders
+            next: command
+            players: ["1327250870282227733"]
+          - label: Go round the back and steal the flag
+            next: steal
+            players: ["539463525572149248"]
+      warders:
+        text: >-
+          Four of you charge the wall. The children wait until you're close and all
+          throw at once. Tidwald goes down, and one of Pymma's boys puts snow down
+          your collar while you're wiping your eyes. Hedda comes out of the
+          gatehouse to see what the noise is and gets a snowball in the ear. She
+          joins your side, and you still lose. "You lasted longer than Tidwald," she
+          says. She pays for your supper, which saves you two silver.
+        rewards:
+          gold: 0.2
+        is_end: true
+      children:
+        text: >-
+          You build the wall higher and pack snow while the children throw. The
+          Warders charge twice and get nowhere. Hedda comes out of the gatehouse to
+          see what the noise is and gets a snowball in the ear. She leads the third
+          charge herself, and the wall holds. Pymma has three children in the fight.
+          Afterwards she looks at your bare hands and gives you a pair of mittens
+          she'd made to sell. They're ordinary mittens, and warm.
+        rewards:
+          items:
+            - Wool mittens
+        is_end: true
+      bet:
+        text: >-
+          Totta takes your silver and cuts a notch in his stick. The Warders charge
+          the wall three times. Hedda leads the last charge herself, after a
+          snowball catches her in the ear. None of them gets near the flag. Totta
+          pays you three silver. "I was a spearman," he says. "I know what a wall
+          does."
+        rewards:
+          gold: 0.3
+        penalties:
+          gold: 0.1
+        is_end: true
+      command:
+        text: >-
+          You put Tidwald on the left to draw the throwing and send the other two
+          round the woodpile. When the children turn to face them, you walk up the
+          middle and take the flag. Hedda has come out of the gatehouse to watch,
+          and she has snow in her ear. "I could use you on the wall," she says.
+          Totta had his own money on the Warders, and he gives you three silver of
+          it.
+        rewards:
+          gold: 0.3
+        is_end: true
+      steal:
+        text: >-
+          The Warders charge the front of the wall, and you go round behind the
+          woodpile. Nobody looks your way. You lift the flag out of the snow and
+          you're back on the steps beside Totta before the children miss it. Hedda
+          has come out of the gatehouse to watch, and she has snow in her ear. Totta
+          looks at the shirt in your hand. "Flag wins it," he says. He'd bet on a
+          draw, and he gives you three silver.
+        rewards:
+          gold: 0.3
+        is_end: true
