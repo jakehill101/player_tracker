@@ -9,6 +9,7 @@ import os
 from dotenv import load_dotenv
 from storage import PlayerStorage, AdventureLogError, PlayerLookupError
 from dnd_utils import format_currency
+import adventure_rules as rules
 import yaml
 from typing import Optional, Dict, List
 import asyncio
@@ -206,7 +207,8 @@ class AdventureView(discord.ui.View):
         node = adventure.get('nodes', {}).get(node_id, {})
         
         # Add buttons for each choice
-        for idx, choice in enumerate(node.get('choices', [])):
+        # Choices with a `players` list are only shown to those players
+        for idx, choice in enumerate(rules.visible_choices(node, user_id)):
             button = discord.ui.Button(
                 label=choice['label'],
                 emoji=choice.get('emoji'),
@@ -497,6 +499,14 @@ async def adventure(interaction: discord.Interaction, adventure_name: str):
     adventure = adventures['adventures'][adventure_id]
     start_node = adventure['start_node']
 
+    # Per-player and dated adventures look as if they don't exist to anyone else
+    if not rules.can_start(adventure, interaction.user.id, interaction.user.display_name):
+        await interaction.response.send_message(
+            f"❌ Adventure '{adventure_name}' not found! Use `/adventure_list` to see available adventures.",
+            ephemeral=True
+        )
+        return
+
     try:
         done = (not is_repeatable(adventure_id)
                 and storage.has_done_adventure(str(interaction.user.id), adventure_id))
@@ -537,6 +547,9 @@ async def adventure_list_command(interaction: discord.Interaction):
         embed.description = "No adventures available. Ask your GM to add some!"
     else:
         for adv_id, adv_data in available_adventures.items():
+            # The list is public, so leave out per-player and out-of-date adventures
+            if rules.is_restricted(adv_data) or not rules.is_available(adv_data):
+                continue
             embed.add_field(
                 name=adv_data['name'],
                 value=adv_data.get('description', 'No description'),
@@ -544,6 +557,13 @@ async def adventure_list_command(interaction: discord.Interaction):
             )
     
     await interaction.response.send_message(embed=embed)
+
+    # Tell the player privately about any adventure that is only for them
+    mine = [a['name'] for a in available_adventures.values()
+            if rules.is_restricted(a)
+            and rules.can_start(a, interaction.user.id, interaction.user.display_name)]
+    if mine:
+        await interaction.followup.send("Only for you: " + ", ".join(mine), ephemeral=True)
 
 
 @bot.tree.command(name="start_adventure", description="[GM] Start an adventure for a player")
