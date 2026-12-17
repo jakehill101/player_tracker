@@ -153,81 +153,98 @@ adventures:
   #   Lottie 1327250870282227733 (Galdir) Siret 701403634184880129 (Hoppy)
   #   Chris L 1522645441081118835 (Perry)
 
-  midwinter_boar:
-    name: The Midwinter Boar
-    description: Brenna wants a boar for the Midwinter table, and Wassa has found tracks below the fort.
+  luck_loaf:
+    name: The Luck Loaf
+    description: Bram wants a Midwinter loaf for every fire in the camp, and one of them has a silver coin in it.
     start_node: intro
     nodes:
       intro:
         text: >-
-          Brenna wants meat for the Midwinter table, and Eofa won't sell her his pig.
-          "Two gold for a boar," she says. Wassa has found fresh tracks in the pines
-          below the north wall. He takes you down at first light and shows you the
-          run the boar uses every morning. "He's a big one," Wassa says. "How do you
-          want to do it?"
+          Bram wants a Midwinter loaf for every fire in the camp, the way they had
+          them in Orlyn. One loaf has a silver coin baked into it, and whoever finds
+          the coin has luck for the year. Tibba is at the bread oven with flour to
+          her elbows, a board of shaped loaves and a trough of dough still to knead.
+          She holds the coin out to you. "Somebody else has to put it in," she says.
+          "I know my own loaves."
         choices:
-          - label: Stand in the run with a spear
-            next: spear
-          - label: Dig a pit across the run
-            next: pit
-          - label: Climb a pine and wait with a bow
-            next: bow
-          - label: Follow the tracks back to where he sleeps
-            next: bed
-            players: ["539463525572149248"]
-          - label: Stand in the run with a javelin
-            next: javelin
+          - label: Push it into a loaf without looking
+            next: blind
+          - label: Mark the loaf, and see it goes to someone who needs it
+            next: mark
+          - label: Put in a second coin from your own purse (1 sp)
+            next: second
+            requirement:
+              gold: 0.1
+          - label: Knead the rest of the dough yourself
+            next: knead
             players: ["1327250870282227733"]
-      spear:
+          - label: Carry the loaves round yourself, and keep the right one back
+            next: deal
+            players: ["539463525572149248"]
+      blind:
         text: >-
-          The boar comes down the run and charges as soon as he sees you. You set
-          the butt of the spear in the ground and he runs onto it. He gets far enough
-          up the shaft to open your shin with a tusk before he dies. You and Wassa
-          carry him up to the fort on a pole. Brenna pays you two gold, and Tibba
-          binds your leg.
+          You shut your eyes and push the coin into a loaf, and Tibba moves the
+          loaves round on the board before they go in the oven. At supper a loaf
+          goes to every fire in the camp. Eofa bites the coin and shouts. He holds
+          it up, and then he shows it to his pig. Bram gives you two silver for the
+          day's work, and Tibba gives you a loaf of your own. It's a day's food.
         rewards:
-          gold: 2
-        is_end: true
-      pit:
-        text: >-
-          It takes you and Wassa until noon to dig the pit and cover it with
-          bracken. The boar doesn't come that day. He comes the next morning and
-          goes straight in, and Wassa finishes him with a spear from the edge. You
-          haul him out with a rope and carry him up to the fort on a pole. Brenna
-          pays you two gold.
-        rewards:
-          gold: 2
-        is_end: true
-      bow:
-        text: >-
-          You put an arrow in his shoulder from the tree, and he runs. You and Wassa
-          follow the blood through the pines for most of the morning and find him
-          dead in a hollow. The crows have found him first. Brenna looks at what
-          they've done to one side of him and pays you fifteen silver.
-        rewards:
-          gold: 1.5
-        is_end: true
-      bed:
-        text: >-
-          The tracks go uphill to a fallen pine. The boar is asleep in the hollow
-          under its roots. You get within ten paces without waking him and put one
-          arrow in behind his shoulder. He doesn't get up. "I walked past that tree
-          twice," Wassa says. Brenna pays you two gold. When the meat is smoked she
-          sends you a parcel of it, enough for two days on the road.
-        rewards:
-          gold: 2
+          gold: 0.2
           items:
-            - Smoked boar (2 days' rations)
+            - Midwinter loaf (1 day's rations)
         is_end: true
-      javelin:
+      mark:
         text: >-
-          The boar comes down the run and charges. You wait until he's ten paces
-          away and throw. The javelin goes in at the base of his neck and he's dead
-          before he stops sliding. You put him across your shoulders and carry him
-          up the slope on your own. Half the camp comes to the gate to watch. Brenna
-          pays you two gold, and the Warders buy your drinks that night.
+          You press your thumb into the bottom of the coin loaf. At supper you carry
+          that one to Ingunn yourself. She breaks it and finds the coin, and looks
+          at you for a while before she puts it away. "That was fixed," Pymma says,
+          loud enough for the camp to hear. Bram gives you two silver for the day's
+          work, and Tibba gives you a loaf of your own. It's a day's food.
         rewards:
-          gold: 2
+          gold: 0.2
+          items:
+            - Midwinter loaf (1 day's rations)
+        is_end: true
+      second:
+        text: >-
+          You push Tibba's coin into one loaf and a silver of your own into another.
+          At supper Eofa bites the first and shouts. A while later one of Pymma's
+          children finds the second, and the camp shouts again. "Two lucky ones this
+          year," Bram says. He gives you two silver for the day's work, and Tibba
+          gives you two loaves. Each is a day's food.
+        rewards:
+          gold: 0.2
+          items:
+            - Midwinter loaf (1 day's rations)
+            - Midwinter loaf (1 day's rations)
+        penalties:
+          gold: 0.1
+        is_end: true
+      knead:
+        text: >-
+          You knead the whole trough yourself. Tibba watches you lift the dough and
+          turn it, and she stops giving advice. Your loaves come out higher than
+          hers. She pushes the coin into one of them while your back is turned. At
+          supper Eofa finds it and shows it to his pig. Bram gives you two silver
+          for the day's work, and Tibba gives you two loaves. Each is a day's food.
+          "Come back tomorrow," she says.
+        rewards:
+          gold: 0.2
+          items:
+            - Midwinter loaf (1 day's rations)
+            - Midwinter loaf (1 day's rations)
+        is_end: true
+      deal:
+        text: >-
+          You push the coin in and remember the loaf. At supper you carry the board
+          round the camp and every fire takes one. Nobody sees which loaf you keep
+          back. You break it open in front of everyone and find the coin, and the
+          camp cheers. Bram gives you two silver for the day's work. The luck silver
+          is yours as well. Once, you can spend it to roll one d20 again.
+        rewards:
+          gold: 0.2
+          items:
+            - Luck silver
         is_end: true
 
   midwinter_cat:
@@ -478,15 +495,14 @@ adventures:
       ask:
         text: >-
           You tell it the holly is for Orm's door. It walks along a branch and taps
-          two boughs with its foot. You cut those two, and it drops one more sprig
-          on top of the bundle. "He let you?" Orm says. "Then keep the one he gave
-          you." He pays you two silver. The sprig stays green. Pin it inside your
-          collar when you sleep out of doors. Once, if something creeps up on you in
-          the night, it will prick you awake.
+          two boughs with its foot. You cut those two, and it drops five red berries
+          into your hand. "He let you?" Orm says. He pays you two silver and looks
+          at the berries. "Those aren't holly. Keep them." They're goodberries. Each
+          one heals 1 hit point and feeds you for a day, and they don't spoil.
         rewards:
           gold: 0.2
           items:
-            - Evergreen holly sprig
+            - Goodberries (5)
         is_end: true
       cut:
         text: >-
@@ -513,34 +529,32 @@ adventures:
           There's a robin on the top branch. It tells you the twig thing has lived
           in the holly longer than any robin remembers, and that it likes sweet
           things. You open your crock of honey and hold some out on a twig. After
-          that it lets you cut what you want, and it drops one more sprig on top of
-          the bundle. Orm pays you two silver. The sprig stays green. Pin it inside
-          your collar when you sleep out of doors. Once, if something creeps up on
-          you in the night, it will prick you awake.
+          that it lets you cut what you want, and it drops five red berries into
+          your hand. Orm pays you two silver. The berries are goodberries. Each one
+          heals 1 hit point and feeds you for a day, and they don't spoil.
         rewards:
           gold: 0.2
           items:
-            - Evergreen holly sprig
+            - Goodberries (5)
         is_end: true
       words:
         text: >-
           Orm gives you the words and you write them down exactly. Back at the tree
           you read them out: "Old man, give me some of your green, and you'll have
           mine when I'm under the ground." The twig thing listens to the end, then
-          taps two boughs with its foot. You cut those, and it drops one more sprig
-          on the bundle. Orm pays you two silver. You have the charm on paper, word
-          for word. The sprig stays green. Pin it inside your collar when you sleep
-          out of doors. Once, if something creeps up on you in the night, it will
-          prick you awake.
+          taps two boughs with its foot. You cut those, and it drops five red berries
+          into your hand. Orm pays you two silver. You have the charm on paper, word
+          for word. The berries are goodberries. Each one heals 1 hit point and
+          feeds you for a day, and they don't spoil.
         rewards:
           gold: 0.2
           items:
-            - Evergreen holly sprig
+            - Goodberries (5)
         is_end: true
 
   snow_fight:
     name: Snow in the Courtyard
-    description: The camp children have started a snow fight with the Warders, and Totta is taking bets.
+    description: The camp children have started a snow fight with the Warders.
     start_node: intro
     nodes:
       intro:
@@ -548,54 +562,56 @@ adventures:
           A snowball hits Tidwald on the back of the head as he crosses the
           courtyard. A dozen children from the camp are behind a wall of snow by the
           woodpile, with a shirt on a stick for a flag. Tidwald and two other
-          Warders start packing snow. Totta sits on the steps of the Wyrm's Head
-          with his stick across his knees. "Flag wins it," he says. "I'm taking
-          bets."
+          Warders start packing snow. "Go down when they hit you," Tidwald tells you
+          quietly. "Hedda's orders. They win." Totta is watching from the steps of
+          the Wyrm's Head.
         choices:
           - label: Join the Warders
             next: warders
           - label: Join the children
             next: children
-          - label: Bet a silver on the children (1 sp)
+          - label: Bet Totta a silver that Hedda joins in (1 sp)
             next: bet
             requirement:
               gold: 0.1
-          - label: Take command of the Warders
+          - label: Take command of the children
             next: command
             players: ["1327250870282227733"]
-          - label: Go round the back and steal the flag
-            next: steal
+          - label: Creep round behind the Warders
+            next: creep
             players: ["539463525572149248"]
       warders:
         text: >-
-          Four of you charge the wall. The children wait until you're close and all
-          throw at once. Tidwald goes down, and one of Pymma's boys puts snow down
-          your collar while you're wiping your eyes. Hedda comes out of the
-          gatehouse to see what the noise is and gets a snowball in the ear. She
-          joins your side, and you still lose. "You lasted longer than Tidwald," she
-          says. She pays for your supper, which saves you two silver.
+          Four of you charge the wall. The children all throw at once, and Tidwald
+          goes down with a shout and lies there. You take one in the chest and fall
+          over next to him. One of Pymma's boys puts snow down your collar while
+          you're on your back. Hedda comes out of the gatehouse to see what the
+          noise is and gets a snowball in the ear. She charges the wall on her own,
+          and the children take her prisoner. Afterwards she pays for your supper,
+          which saves you two silver.
         rewards:
           gold: 0.2
         is_end: true
       children:
         text: >-
           You build the wall higher and pack snow while the children throw. The
-          Warders charge twice and get nowhere. Hedda comes out of the gatehouse to
-          see what the noise is and gets a snowball in the ear. She leads the third
-          charge herself, and the wall holds. Pymma has three children in the fight.
-          Afterwards she looks at your bare hands and gives you a pair of mittens
-          she'd made to sell. They're ordinary mittens, and warm.
+          Warders charge twice and fall over a long way short. Hedda comes out of
+          the gatehouse to see what the noise is and gets a snowball in the ear. She
+          charges the wall on her own, and the children take her prisoner. Pymma has
+          three children in the fight. Afterwards she looks at your bare hands and
+          gives you a pair of mittens she'd made to sell. They're ordinary mittens,
+          and warm.
         rewards:
           items:
             - Wool mittens
         is_end: true
       bet:
         text: >-
-          Totta takes your silver and cuts a notch in his stick. The Warders charge
-          the wall three times. Hedda leads the last charge herself, after a
-          snowball catches her in the ear. None of them gets near the flag. Totta
-          pays you three silver. "I was a spearman," he says. "I know what a wall
-          does."
+          Totta takes the bet and cuts a notch in his stick. "She's got the watch
+          list to do," he says. The Warders charge twice and fall over a long way
+          short. Then Hedda comes out of the gatehouse to see what the noise is and
+          gets a snowball in the ear. She charges the wall on her own, and the
+          children take her prisoner. Totta pays you three silver.
         rewards:
           gold: 0.3
         penalties:
@@ -603,23 +619,23 @@ adventures:
         is_end: true
       command:
         text: >-
-          You put Tidwald on the left to draw the throwing and send the other two
-          round the woodpile. When the children turn to face them, you walk up the
-          middle and take the flag. Hedda has come out of the gatehouse to watch,
+          You get behind the wall and put the biggest children on the ends and the
+          best throwers in the middle. You tell them to hold until you give the
+          word. The Warders charge, you give the word, and all three go down at once
+          without having to pretend. Hedda has come out of the gatehouse to watch,
           and she has snow in her ear. "I could use you on the wall," she says.
-          Totta had his own money on the Warders, and he gives you three silver of
-          it.
+          Totta had money on a short fight, and he gives you three silver of it.
         rewards:
           gold: 0.3
         is_end: true
-      steal:
+      creep:
         text: >-
-          The Warders charge the front of the wall, and you go round behind the
-          woodpile. Nobody looks your way. You lift the flag out of the snow and
-          you're back on the steps beside Totta before the children miss it. Hedda
-          has come out of the gatehouse to watch, and she has snow in her ear. Totta
-          looks at the shirt in your hand. "Flag wins it," he says. He'd bet on a
-          draw, and he gives you three silver.
+          The Warders charge the wall, and you go round behind the woodpile. Nobody
+          looks your way. Tidwald left his helmet on the step. You take it back to
+          the children, and they put it on top of the flagpole. Hedda has come out
+          of the gatehouse to watch, and she has snow in her ear. "He can ask them
+          for it," she says. Totta gives you three silver. "Worth it for his face,"
+          he says.
         rewards:
           gold: 0.3
         is_end: true
