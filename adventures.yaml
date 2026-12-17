@@ -931,3 +931,154 @@ adventures:
           items:
             - "Token: knows the coin loaf"
         is_end: true
+
+  midwinter_dance:
+    name: The Midwinter Dance
+    description: The highlanders have cleared the benches in the Wyrm's Head for a dance.
+    available_from: 2026-12-18
+    available_until: 2027-01-06
+    start_node: intro
+    nodes:
+      intro:
+        text: >-
+          The highlanders have cleared the benches in the Wyrm's Head for a dance.
+          Ceola, a lad from the camp, has his whistle, and Halla the brewer is
+          beating time on an empty barrel. The first reel is Strip the Willow. Two
+          lines are forming down the hall, and half the Warders are in them. Brenna
+          has put up a round of cheese for the last couple standing.
+        choices:
+          - label: Join the reel
+            next: reel
+          - label: Stand on a bench and call the steps
+            next: call
+          - label: Ask Hedda to dance
+            next: hedda
+          - label: Play with Ceola and Halla
+            next: band
+            players: ["279996223983976448"]
+          - label: Stand by the wall
+            next: wall
+            players: ["539463525572149248"]
+          - label: Write the steps down first
+            next: notes
+            players: ["1327353808107475025"]
+          - label: Show them a Carlinholt dance
+            next: ring
+            players: ["177500483500376064"]
+          - label: Dance over the crossed spears
+            next: spears
+            players: ["1327250870282227733"]
+          - label: Dance it as fast as Ceola can play
+            next: fast
+            players: ["701403634184880129"]
+          - label: Join the reel at your own height
+            next: passed
+            players: ["1522645441081118835"]
+      reel:
+        text: >-
+          Your partner is Hemma, the Warder who works the gate crane. She swings you
+          down the whole line at arm's length, and your feet touch the floor about
+          half the time. The other couples drop out one by one. At the end there
+          are only the two of you, because Hemma won't stop and you can't. Brenna
+          hands over the cheese. Your half is two days' food.
+        rewards:
+          items:
+            - Half a cheese (2 days' rations)
+        is_end: true
+      call:
+        text: >-
+          You call the steps from a bench. You get the third turn the wrong way
+          round, and the two lines meet in the middle of the hall. Tidwald, the
+          youngest Warder, ends up on the floor under three highlanders. It gets the
+          loudest cheer of the night, and they make you call the next two as well. A
+          hat comes round for the caller with three silver in it.
+        rewards:
+          gold: 0.3
+        is_end: true
+      hedda:
+        text: >-
+          Hedda looks at your hand for a moment, then puts down her cup. She dances
+          the reel without a wrong step and without smiling, and the Warders forget
+          their own feet watching her. "It's a long time since I did that," she says
+          afterwards. "Tell nobody I enjoyed it." She has your suppers put on the
+          garrison's tally for the week, which saves you five silver.
+        rewards:
+          gold: 0.5
+        is_end: true
+      band:
+        text: >-
+          You play alongside Ceola's whistle and Halla's barrel. By the third reel
+          the three of you have the tune going faster than the dancers can manage,
+          and the lines fall apart laughing. Halla keeps your cup full all night.
+          When the hat for the players comes round, four silver of it are yours.
+        rewards:
+          gold: 0.4
+        is_end: true
+      wall:
+        text: >-
+          You stand by the wall with your cup. A girl of six from the camp comes
+          over, takes your hand and pulls you into the ring for the last dance. It
+          goes sunwise round the hearth, to turn the year, and nobody needs to know
+          any steps. She doesn't let go until it's over. Afterwards her mother,
+          Pymma, who mends clothes for the camp, gives you a scarf she'd made to
+          sell. It's an ordinary scarf, and warm.
+        rewards:
+          items:
+            - Wool scarf
+        is_end: true
+      notes:
+        text: >-
+          You sit out the first reel and write the steps down, with a drawing of the
+          two lines. Then you call the second reel from your notes, and every turn
+          goes the right way. Hedda asks for a copy to pin up in the gatehouse, so
+          that her Warders stop falling over each other, and pays you two silver for
+          it. You keep the first copy for the catalogue.
+        rewards:
+          gold: 0.2
+          items:
+            - Dance steps (written down)
+        is_end: true
+      ring:
+        text: >-
+          You ask Ceola for something slow, and you show them a ring dance from the
+          Carlinholt. It has no partners and no calling. The children get it first
+          and then the highlanders, and by the end the ring goes twice round the
+          hearth. Nobody speaks until it's over. Then Halla puts a cup in your hand,
+          and the hat that comes round has three silver in it for you.
+        rewards:
+          gold: 0.3
+        is_end: true
+      spears:
+        text: >-
+          Geir, a highland spearman, lays two spears crossed on the floor. On the
+          high farms you dance over them before a fight, and if your feet touch
+          neither one you'll come home from it. You dance the whole tune over the
+          spears without touching them, and then you do it again faster. Geir picks
+          them up. "You'll come home, then," he says. The highlanders had four
+          silver wagered against you, and they pay up.
+        rewards:
+          gold: 0.4
+        is_end: true
+      fast:
+        text: >-
+          Ceola sees you step into the line and plays faster. You keep up. He plays
+          faster again, and the rest of the line gives up and stands back to clap.
+          You finish the reel on your own, in jumps, and Ceola stops with no breath
+          left. "Nobody's beaten me before," he says. Brenna gives you the whole
+          cheese. It's four days' food.
+        rewards:
+          items:
+            - Round of cheese (4 days' rations)
+        is_end: true
+      passed:
+        text: >-
+          You go into the line. Nobody in it can reach down far enough to link arms
+          with you, so Hemma, the Warder who works the gate crane, picks you up and
+          passes you on. You go down the whole reel from hand to hand without
+          touching the floor, and back up it again. They put you down on a table at
+          the end, next to a full jug of Halla's ale. The jug is yours. It's enough
+          for one evening.
+        rewards:
+          items:
+            - Jug of Halla's ale
+        is_end: true
