@@ -165,7 +165,7 @@ adventures:
           baked into it, and whoever finds the coin has luck for the year. Tibba,
           the camp's midwife, is at the bread oven with a board of shaped loaves and
           a trough of dough still to knead. She holds the coin out to you.
-          "Somebody else has to put it in," she says. "I know my own loaves."
+          "Somebody else has to put it in," she says.
         choices:
           - label: Push it into a loaf without looking
             next: blind
@@ -184,11 +184,10 @@ adventures:
       blind:
         text: >-
           You shut your eyes and push the coin into a loaf. Tibba moves the loaves
-          round on the board and puts them in the oven. When they come out she
-          stacks them on the shelf under a cloth, to keep until Midwinter day.
-          Nobody knows which loaf has the coin. Bram gives you two silver for the
-          day's work, and Tibba gives you a plain loaf from the end of the dough.
-          It's a day's food.
+          round on the board and puts them in the oven. Nobody knows which one has the
+          coin now. When they come out she stacks them on the shelf under a cloth
+          until Midwinter day. Bram gives you two silver for the day's work, and Tibba
+          gives you a plain loaf from the end of the dough. It's a day's food.
         rewards:
           gold: 0.2
           items:
@@ -196,27 +195,25 @@ adventures:
         is_end: true
       small:
         text: >-
-          You push the coin into the smallest loaf on the board. "The small ones go
-          to the children," Tibba says. "I didn't see that." She moves the loaves
-          round and puts them in the oven. When they come out she stacks them on the
-          shelf under a cloth, to keep until Midwinter day. Bram gives you two
-          silver for the day's work, and Tibba gives you a plain loaf from the end
-          of the dough. It's a day's food.
+          You push the coin into the smallest loaf on the board. "The small ones go to
+          the children," Tibba says. "I didn't see that." The loaves go on the shelf
+          under a cloth until Midwinter day. Bram gives you two silver for the day's
+          work. Tibba gives you a roll of clean linen from her bag. It works once as a
+          healer's kit, to stop someone bleeding to death.
         rewards:
           gold: 0.2
           items:
-            - Loaf of bread (1 day's rations)
+            - Tibba's bandage (1 use of a healer's kit)
         is_end: true
       second:
         text: >-
           You push Tibba's coin into one loaf and a silver of your own into another.
-          "Two lucky ones this year," she says. She moves the loaves round and puts
-          them in the oven. When they come out she stacks them on the shelf under a
-          cloth, to keep until Midwinter day. Bram gives you two silver for the
-          day's work, and Tibba gives you two plain loaves from the end of the
-          dough. Each is a day's food.
+          "Two lucky ones this year," she says, and she tells everyone who comes past
+          the oven. The loaves go on the shelf under a cloth until Midwinter day. Bram
+          hears about it and gives you three silver for the day's work. Tibba gives
+          you two plain loaves. Each is a day's food.
         rewards:
-          gold: 0.2
+          gold: 0.3
           items:
             - Loaf of bread (1 day's rations)
             - Loaf of bread (1 day's rations)
@@ -226,30 +223,23 @@ adventures:
       knead:
         text: >-
           You knead the whole trough yourself. Tibba watches you lift the dough and
-          turn it, and she stops giving advice. Your loaves come out higher than
-          hers. She pushes the coin into one of them while your back is turned, and
-          stacks them all on the shelf under a cloth to keep until Midwinter day.
-          Bram gives you two silver for the day's work, and Tibba gives you two
-          plain loaves. Each is a day's food. "Come back tomorrow," she says.
+          turn it, and she stops giving advice. Your loaves come out higher than hers.
+          She pushes the coin into one of them while your back is turned, and they all
+          go on the shelf under a cloth until Midwinter day. "He did the work of two,"
+          she tells Bram, and Bram gives you four silver. "Come back tomorrow," she
+          says.
         rewards:
-          gold: 0.2
-          items:
-            - Loaf of bread (1 day's rations)
-            - Loaf of bread (1 day's rations)
+          gold: 0.4
         is_end: true
       watch:
         text: >-
-          You push the coin into a loaf. Tibba moves the loaves round on the board
-          so that nobody can tell which is which, and you follow the one with the
-          coin the whole time. It goes into the oven third from the left. When they
-          come out she stacks them on the shelf under a cloth, to keep until
-          Midwinter day, and you know where it is in the stack. Bram gives you two
-          silver for the day's work, and Tibba gives you a plain loaf. It's a day's
-          food.
+          You push the coin into a loaf. Tibba moves the loaves round on the board so
+          that nobody can tell which is which, and you follow the one with the coin
+          the whole time. It goes into the oven third from the left. When they come
+          out she stacks them on the shelf under a cloth until Midwinter day, and you
+          know where it is in the stack. Bram gives you two silver for the day's work.
         rewards:
           gold: 0.2
-          items:
-            - Loaf of bread (1 day's rations)
         is_end: true
 
   midwinter_cat:
@@ -277,24 +267,21 @@ adventures:
       fire:
         text: >-
           You pull a burning branch out of the fire and walk at the cat. It flattens
-          its ears and backs away to the palisade, then goes over. In the morning
-          its tracks lead north, towards the mountains. Eofa tells the whole camp,
-          and they get three silver together for you. Asa gives you a pair of new
-          socks. "Now he's no business with you," she says. They're ordinary socks,
-          and warm.
+          its ears and backs away to the palisade, then goes over. It comes back the
+          next night and the night after, and you see it off the same way each time.
+          After that it stops coming. Eofa has no money, so the camp gets five silver
+          together for your three nights.
         rewards:
-          gold: 0.3
-          items:
-            - New wool socks
+          gold: 0.5
         is_end: true
       meat:
         text: >-
           You throw it the salt pork from your pack. The cat eats it where it falls
-          and watches you while it eats. Then it goes back over the palisade. "My
-          mother put a bowl out for him every year," Asa says in the morning. She
-          gives you a pair of new socks. Then she rubs her knee and tells you
-          there'll be heavy snow before the year is out. The socks are ordinary, and
-          warm.
+          and watches you while it eats. Then it goes back over the palisade, and it
+          doesn't come again. "My mother put a bowl out for him every year," Asa says
+          in the morning. She gives you a pair of new socks. Then she rubs her knee
+          and tells you there'll be heavy snow before the year is out. The socks are
+          ordinary, and warm.
         rewards:
           items:
             - New wool socks
@@ -303,13 +290,12 @@ adventures:
         text: >-
           You go at it. It's faster than you are. It opens your arm from elbow to
           wrist, and you cut it across the shoulder. It goes over the palisade and
-          leaves blood on the stakes. Tibba, the camp's midwife, stitches your arm in the morning. The
-          camp gets three silver together for you, and Asa gives you a pair of new
-          socks. They're ordinary socks, and warm.
+          leaves blood on the stakes, and it doesn't come again. Tibba, the camp's
+          midwife, stitches your arm in the morning. The camp gets three silver
+          together for you. Asa won't look at you. "You don't put a blade in him," she
+          says. "Not at Midwinter."
         rewards:
           gold: 0.3
-          items:
-            - New wool socks
         is_end: true
       hand:
         text: >-
@@ -370,18 +356,19 @@ adventures:
           someone," Brenna says, and lifts the bar. Two silver from the hat are
           yours. Afterwards Wassa tells you the Holtwyn ask the Old Stag before they
           take a deer in Hartlaas. "If the path keeps turning you round," he says,
-          "you didn't ask."
+          "you didn't ask well enough."
         rewards:
           gold: 0.2
         is_end: true
       brenna:
         text: >-
           You answer Wassa's next verse from the crowd, on Brenna's side. He answers
-          you, and you answer him. It goes nine verses before you run out of rhymes
-          for "deer". Brenna lifts the bar and the Old Stag goes in for his drink.
-          "I'd have given up at five," she tells you, and gives you three silver.
+          you, and you answer him. After nine verses he has nothing left that rhymes
+          with "deer", and the door stays barred. The Old Stag bows to it and goes off
+          to get his drink at the camp fire. Brenna opens up once he's gone. "That's a
+          bowl of the good ale saved," she says, and gives you four silver.
         rewards:
-          gold: 0.3
+          gold: 0.4
         is_end: true
       tune:
         text: >-
@@ -429,13 +416,14 @@ adventures:
             players: ["279996223983976448"]
       hit:
         text: >-
-          You hit it and it bursts. Splinters of ice cut your face and hands. The
-          candle is still alight, and it burns until dawn. Hunna pays you three
-          silver. Thora, the Frostgar Warder, looks at the cuts in the morning. "Ice-imp," she says. "They
-          come down with the hard frosts. They burst when they die, so hit them with
-          something blunt and cover your face."
+          You hit it and it bursts. Splinters of ice cut your face and hands, and the
+          blast puts the candle out. You get it lit again from your tinderbox. Hunna
+          saw it go dark from the camp, and he pays you two silver. Thora, the
+          Frostgar Warder, looks at the cuts in the morning. "Ice-imp," she says.
+          "They come down with the hard frosts. They burst when they die, so hit them
+          with something blunt and cover your face."
         rewards:
-          gold: 0.3
+          gold: 0.2
         is_end: true
       shield:
         text: >-
@@ -498,14 +486,13 @@ adventures:
       ask:
         text: >-
           You tell it the holly is for Orm's door. It walks along a branch and taps
-          two boughs with its foot. You cut those two, and it drops five red berries
-          into your hand. "He let you?" Orm says. He pays you two silver and looks
+          two boughs with its foot. You cut those two, and it drops three red berries into your hand. "He let you?" Orm says. He pays you two silver and looks
           at the berries. "Those aren't holly. Keep them." They're goodberries. Each
           one heals 1 hit point and feeds you for a day, and they don't spoil.
         rewards:
           gold: 0.2
           items:
-            - Goodberries (5)
+            - Goodberries (3)
         is_end: true
       cut:
         text: >-
@@ -532,27 +519,26 @@ adventures:
           There's a robin on the top branch. It tells you the twig thing has lived
           in the holly longer than any robin remembers, and that it likes sweet
           things. You open your crock of honey and hold some out on a twig. After
-          that it lets you cut what you want, and it drops five red berries into
-          your hand. Orm pays you two silver. The berries are goodberries. Each one
+          that it lets you cut what you want, and it fills your hand with red berries. There are six. Orm pays you two silver. The berries are goodberries. Each one
           heals 1 hit point and feeds you for a day, and they don't spoil.
         rewards:
           gold: 0.2
           items:
-            - Goodberries (5)
+            - Goodberries (6)
         is_end: true
       words:
         text: >-
           Orm gives you the words and you write them down exactly. Back at the tree
           you read them out: "Old man, give me some of your green, and you'll have
           mine when I'm under the ground." The twig thing listens to the end, then
-          taps two boughs with its foot. You cut those, and it drops five red berries
-          into your hand. Orm pays you two silver. You have the charm on paper, word
+          taps two boughs with its foot. You cut those, and it drops three red berries into your hand. Orm pays you two silver. You have the charm on paper, word
           for word. The berries are goodberries. Each one heals 1 hit point and
           feeds you for a day, and they don't spoil.
         rewards:
           gold: 0.2
           items:
-            - Goodberries (5)
+            - Goodberries (3)
+            - Holly charm (written down)
         is_end: true
 
   snow_fight:
@@ -586,11 +572,11 @@ adventures:
         text: >-
           Four of you charge the wall. The children all throw at once, and Tidwald
           goes down with a shout and lies there. You take one in the chest and fall
-          over next to him. One of the camp boys puts snow down your collar while
-          you're on your back. Hedda comes out of the gatehouse to see what the
-          noise is and gets a snowball in the ear. She charges the wall on her own,
-          and the children take her prisoner. Afterwards she pays for your supper,
-          which saves you two silver.
+          over next to him. The children take you both prisoner and put you to work
+          building their wall higher. Hedda comes out of the gatehouse to see what the
+          noise is and gets a snowball in the ear. She charges the wall to get you
+          back, and they take her as well. She pays for the prisoners' supper, which
+          saves you two silver.
         rewards:
           gold: 0.2
         is_end: true
