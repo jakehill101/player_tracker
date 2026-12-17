@@ -156,6 +156,8 @@ adventures:
   luck_loaf:
     name: The Luck Loaf
     description: Bram wants a Midwinter loaf for every fire in the camp, and one of them gets a silver coin baked into it.
+    available_from: 2026-12-23
+    available_until: 2027-01-06
     start_node: intro
     nodes:
       intro:
@@ -245,6 +247,8 @@ adventures:
   midwinter_cat:
     name: The Midwinter Cat
     description: Something has left big tracks round Eofa's lean-to two nights running. He wants someone to sit up with him and his pig.
+    available_from: 2026-12-20
+    available_until: 2027-01-06
     start_node: intro
     nodes:
       intro:
@@ -314,6 +318,8 @@ adventures:
   old_stag:
     name: The Old Stag
     description: Wassa is taking a stag's skull round the fort on Midwinter's eve, and Brenna has barred the door of the Wyrm's Head.
+    available_from: 2026-12-24
+    available_until: 2027-01-06
     start_node: intro
     nodes:
       intro:
@@ -394,12 +400,15 @@ adventures:
   midwinter_light:
     name: The Midwinter Light
     description: Hunna has made a candle that has to burn on the wall all night. He'll pay someone to watch it.
+    available_from: 2026-12-21
+    available_until: 2027-01-06
     start_node: intro
     nodes:
       intro:
         text: >-
           Hunna the chandler has melted down every candle end in the fort to make one great
-          candle. The lowlanders light it at dusk on Midwinter's eve, and it has to
+          candle. The lowlanders light it at dusk on the longest night of the
+          year, and it has to
           burn until dawn. He sets it on the wall at the north-east corner and
           offers you three silver to watch it. After midnight the wind drops.
           Something lands on the palisade beside you. It's the size of a child, with
@@ -461,6 +470,8 @@ adventures:
   holly_for_the_door:
     name: Holly for the Door
     description: Orm wants holly over the door for Midwinter, but he won't cut it himself.
+    available_from: 2026-12-22
+    available_until: 2027-01-06
     start_node: intro
     nodes:
       intro:
@@ -544,6 +555,8 @@ adventures:
   snow_fight:
     name: Snow in the Courtyard
     description: The camp children have started a snow fight with the Warders.
+    available_from: 2026-12-19
+    available_until: 2027-01-06
     start_node: intro
     nodes:
       intro:
@@ -625,4 +638,231 @@ adventures:
           he says.
         rewards:
           gold: 0.3
+        is_end: true
+
+  midwinter_day:
+    name: Midwinter Day
+    description: Midwinter at Fellgard. The luck loaves, the feast, the stories and the boxes.
+    available_from: 2026-12-25
+    available_until: 2027-01-06
+    start_node: intro
+    nodes:
+      intro:
+        text: >-
+          On Midwinter morning Tibba, the camp's midwife, brings the loaves out from
+          under their cloth, and every fire in the fort gets one. A shout goes up
+          from the camp. The youngest child of Pymma, who mends clothes for the
+          camp, has bitten the coin. Whoever finds it sits in Hedda's chair for the
+          day, so at noon a girl of six is at the head of the Warders' table in the
+          Wyrm's Head with her feet off the floor. Brenna has opened the good stores
+          for one meal, and the Midwinter log is burning on the hearth. Where do you
+          sit?
+        choices:
+          - label: With the Warders
+            next: warders
+          - label: With the lowlanders
+            next: lowlanders
+          - label: With the highlanders
+            next: highlanders
+      warders:
+        text: >-
+          You sit with the Warders. The girl in Hedda's chair orders Hedda to pour
+          the ale, and Hedda does it. Tidwald, the youngest Warder, wants to know
+          everything you've killed. Sweyn, who stands the north-east lookout, talks
+          about the beacon on the shoulder of the mountain. "Not been lit in a
+          month," he says. "And nobody's come down from it." Nobody at the table has
+          been spared to go and look.
+        choices:
+          - label: Stay for the stories
+            next: fire
+      lowlanders:
+        text: >-
+          You sit with the lowlanders from the camp. There is more food on the table
+          than they have seen since Orlyn, and for a while nobody talks. Then Hunna
+          the chandler tells you he could light the whole fort if someone brought
+          him tallow. Mucel, the big man who carries water for the camp, says he'd
+          carry for you too, if you're going out and paying. "I can carry," he says.
+          "I don't fight."
+        choices:
+          - label: Stay for the stories
+            next: fire
+      highlanders:
+        text: >-
+          You sit with the highlanders. Halla the brewer keeps your cup full and
+          tells you what's wrong with lowland bread. Geir, a spearman with the badge
+          cut off his cloak, says he knows the high paths and the Frostgar
+          way-cairns, and he'd guide you for a wage. Orm the goatherd says he
+          wouldn't go up there for any wage this side of spring.
+        choices:
+          - label: Stay for the stories
+            next: fire
+      fire:
+        text: >-
+          When the food is gone the benches are pulled round the hearth. The log has
+          burned down to a red bed with one end still whole. Ceola, a lad from the
+          camp, plays his whistle quietly. People are asking each other for stories.
+          Whose do you ask for?
+        choices:
+          - label: Asa's
+            next: asa
+          - label: Wassa's
+            next: wassa
+          - label: Tell one of your own
+            next: own
+      asa:
+        text: >-
+          Asa, the oldest of the highland women, tells the one about the Maiden. She
+          is the Old Woman's daughter, and she loved a Frostgar man who died before
+          she could come down to him. Every autumn she comes down from the heights
+          to look for him, with her white wolf running ahead and the cold coming
+          behind. On the longest night she reaches his door. Nobody answers, so she
+          turns for home, and the days start to get longer. "That was four nights
+          ago," Asa says.
+        choices:
+          - label: Wait for the boxes
+            next: boxes
+      wassa:
+        text: >-
+          Wassa, the Holtwyn trapper, tells the one about the hunter who took a deer
+          in Hartlaas without asking the Old Stag. The path brought him back to the
+          same oak three days running. On the third night he left the best cut of
+          the deer at the foot of the oak, and in the morning the path took him
+          home. "That was my uncle," Wassa says. "He still leaves the best cut."
+        choices:
+          - label: Wait for the boxes
+            next: boxes
+      own:
+        text: >-
+          You tell one of your own. The hall is quiet for it, and Ceola finds a tune
+          that fits underneath. When you finish, the girl in Hedda's chair orders
+          you to tell it again, so you do. Halla the brewer brings your cup back
+          full both times.
+        choices:
+          - label: Wait for the boxes
+            next: boxes
+      boxes:
+        text: >-
+          Late in the evening Brenna bangs a cup on the table. At Fellgard the
+          garrison gives a Midwinter box to everyone who has done the fort a service
+          that year, and this year that is more people than usual. While she is
+          calling the names a wolf howls once, a long way up the mountain. The
+          highlanders stop talking. "That's her turning for home," Asa says. Then
+          Brenna calls your name.
+        choices:
+          - label: Open your box
+            next: box
+          - label: Open the box marked for Osric
+            next: box_osric
+            players: ["279996223983976448"]
+          - label: Open the box marked for Mira
+            next: box_mira
+            players: ["539463525572149248"]
+          - label: Open the box marked for Vale
+            next: box_vale
+            players: ["1327353808107475025"]
+          - label: Look at the holly by your cup
+            next: box_sylphie
+            players: ["177500483500376064"]
+          - label: Open the box marked for Galdir
+            next: box_galdir
+            players: ["1327250870282227733"]
+          - label: Open the box marked for Hoppy
+            next: box_hoppy
+            players: ["701403634184880129"]
+          - label: Open the box marked for Perry
+            next: box_perry
+            players: ["1522645441081118835"]
+      box:
+        text: >-
+          Your box has a gold piece from the garrison's purse and a parcel of what
+          was left of the feast, wrapped in cloth. The parcel is two days' food.
+          Hedda has her chair back by now, and she lifts her cup to you across the
+          hall.
+        rewards:
+          gold: 1
+          items:
+            - Feast leftovers (2 days' rations)
+        is_end: true
+      box_osric:
+        text: >-
+          Your box has a gold piece from the garrison's purse and a whistle cut from
+          a goose's wing bone. Ceola made it. "It's better than mine," he says. "I
+          made mine first." You try it, and it is. The benches ask for one more tune
+          before bed, and you give them one.
+        rewards:
+          gold: 1
+          items:
+            - Bone whistle
+        is_end: true
+      box_mira:
+        text: >-
+          Your box has a gold piece from the garrison's purse and a pouch of waxed
+          leather with a drawstring. It's from Tova, the scout you brought home from
+          the cave. Whatever is inside the pouch stays dry, even under water. "I
+          heard about the footbridge," she says.
+        rewards:
+          gold: 1
+          items:
+            - Waxed pouch (keeps its contents dry)
+        is_end: true
+      box_vale:
+        text: >-
+          Your box has a gold piece from the garrison's purse, a bottle of oak-gall
+          ink and three cut quills. They're from Oslac, the Vigil's lorekeeper.
+          There's a note with them in a small neat hand. It says, "For the
+          catalogue. Spell the names right."
+        rewards:
+          gold: 1
+          items:
+            - Bottle of ink
+            - Quills (3)
+        is_end: true
+      box_sylphie:
+        text: >-
+          There's a box for you with a gold piece from the garrison's purse in it.
+          Somebody has also laid a sprig of holly by your cup. It's wrapped in
+          spider web so fine and so thick that it looks frosted, and nobody at the
+          table saw who put it there. The web comes away in one piece, as a cord
+          about ten feet long. It's thinner than a bootlace and it will hold your
+          weight. Faelyn said the spiders were busy this year.
+        rewards:
+          gold: 1
+          items:
+            - Spider-silk cord (10 ft, holds your weight)
+        is_end: true
+      box_galdir:
+        text: >-
+          Your box is too short for what goes with it, so the javelin is leaning
+          against the wall behind it with a ribbon round the shaft. It's a Warder's
+          javelin with an ash shaft and a good head. The gold piece from the
+          garrison's purse is in the box. "You throw better than mine do," Hedda
+          says. "Don't tell them."
+        rewards:
+          gold: 1
+          items:
+            - Javelin
+        is_end: true
+      box_hoppy:
+        text: >-
+          Your box has a gold piece from the garrison's purse and three white
+          candles from Hunna the chandler. They're the best he has made here. He
+          knows you serve Kelemvor. "One each for the scouts who didn't come back,"
+          he says. "You'll know the words." Each candle burns for an hour.
+        rewards:
+          gold: 1
+          items:
+            - White candle
+            - White candle
+            - White candle
+        is_end: true
+      box_perry:
+        text: >-
+          Your box has a gold piece from the garrison's purse and a stone jug with
+          the stopper tied down. It's the good ale, from the barrel Brenna keeps for
+          herself. She has stopped saying you robbed her stores, and she doesn't say
+          sorry. "Drink it before it turns," she says. It's enough for one evening.
+        rewards:
+          gold: 1
+          items:
+            - Jug of Brenna's good ale
         is_end: true
