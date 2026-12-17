@@ -155,22 +155,22 @@ adventures:
 
   luck_loaf:
     name: The Luck Loaf
-    description: Bram wants a Midwinter loaf for every fire in the camp, and one of them has a silver coin in it.
+    description: Bram wants a Midwinter loaf for every fire in the camp, and one of them gets a silver coin baked into it.
     start_node: intro
     nodes:
       intro:
         text: >-
-          Bram wants a Midwinter loaf for every fire in the camp, the way they had
-          them in Orlyn. One loaf has a silver coin baked into it, and whoever finds
-          the coin has luck for the year. Tibba is at the bread oven with flour to
-          her elbows, a board of shaped loaves and a trough of dough still to knead.
-          She holds the coin out to you. "Somebody else has to put it in," she says.
-          "I know my own loaves."
+          Bram, the lowlanders' alderman, wants a loaf for every fire in the camp on
+          Midwinter day, the way they had them in Orlyn. One loaf has a silver coin
+          baked into it, and whoever finds the coin has luck for the year. Tibba,
+          the camp's midwife, is at the bread oven with a board of shaped loaves and
+          a trough of dough still to knead. She holds the coin out to you.
+          "Somebody else has to put it in," she says. "I know my own loaves."
         choices:
           - label: Push it into a loaf without looking
             next: blind
-          - label: Mark the loaf, and see it goes to someone who needs it
-            next: mark
+          - label: Put it in the smallest loaf
+            next: small
           - label: Put in a second coin from your own purse (1 sp)
             next: second
             requirement:
@@ -178,45 +178,48 @@ adventures:
           - label: Knead the rest of the dough yourself
             next: knead
             players: ["1327250870282227733"]
-          - label: Carry the loaves round yourself, and keep the right one back
-            next: deal
+          - label: Push it in, then watch Tibba's hands
+            next: watch
             players: ["539463525572149248"]
       blind:
         text: >-
-          You shut your eyes and push the coin into a loaf, and Tibba moves the
-          loaves round on the board before they go in the oven. At supper a loaf
-          goes to every fire in the camp. Eofa bites the coin and shouts. He holds
-          it up, and then he shows it to his pig. Bram gives you two silver for the
-          day's work, and Tibba gives you a loaf of your own. It's a day's food.
+          You shut your eyes and push the coin into a loaf. Tibba moves the loaves
+          round on the board and puts them in the oven. When they come out she
+          stacks them on the shelf under a cloth, to keep until Midwinter day.
+          Nobody knows which loaf has the coin. Bram gives you two silver for the
+          day's work, and Tibba gives you a plain loaf from the end of the dough.
+          It's a day's food.
         rewards:
           gold: 0.2
           items:
-            - Midwinter loaf (1 day's rations)
+            - Loaf of bread (1 day's rations)
         is_end: true
-      mark:
+      small:
         text: >-
-          You press your thumb into the bottom of the coin loaf. At supper you carry
-          that one to Ingunn yourself. She breaks it and finds the coin, and looks
-          at you for a while before she puts it away. "That was fixed," Pymma says,
-          loud enough for the camp to hear. Bram gives you two silver for the day's
-          work, and Tibba gives you a loaf of your own. It's a day's food.
+          You push the coin into the smallest loaf on the board. "The small ones go
+          to the children," Tibba says. "I didn't see that." She moves the loaves
+          round and puts them in the oven. When they come out she stacks them on the
+          shelf under a cloth, to keep until Midwinter day. Bram gives you two
+          silver for the day's work, and Tibba gives you a plain loaf from the end
+          of the dough. It's a day's food.
         rewards:
           gold: 0.2
           items:
-            - Midwinter loaf (1 day's rations)
+            - Loaf of bread (1 day's rations)
         is_end: true
       second:
         text: >-
           You push Tibba's coin into one loaf and a silver of your own into another.
-          At supper Eofa bites the first and shouts. A while later one of Pymma's
-          children finds the second, and the camp shouts again. "Two lucky ones this
-          year," Bram says. He gives you two silver for the day's work, and Tibba
-          gives you two loaves. Each is a day's food.
+          "Two lucky ones this year," she says. She moves the loaves round and puts
+          them in the oven. When they come out she stacks them on the shelf under a
+          cloth, to keep until Midwinter day. Bram gives you two silver for the
+          day's work, and Tibba gives you two plain loaves from the end of the
+          dough. Each is a day's food.
         rewards:
           gold: 0.2
           items:
-            - Midwinter loaf (1 day's rations)
-            - Midwinter loaf (1 day's rations)
+            - Loaf of bread (1 day's rations)
+            - Loaf of bread (1 day's rations)
         penalties:
           gold: 0.1
         is_end: true
@@ -224,27 +227,29 @@ adventures:
         text: >-
           You knead the whole trough yourself. Tibba watches you lift the dough and
           turn it, and she stops giving advice. Your loaves come out higher than
-          hers. She pushes the coin into one of them while your back is turned. At
-          supper Eofa finds it and shows it to his pig. Bram gives you two silver
-          for the day's work, and Tibba gives you two loaves. Each is a day's food.
-          "Come back tomorrow," she says.
+          hers. She pushes the coin into one of them while your back is turned, and
+          stacks them all on the shelf under a cloth to keep until Midwinter day.
+          Bram gives you two silver for the day's work, and Tibba gives you two
+          plain loaves. Each is a day's food. "Come back tomorrow," she says.
         rewards:
           gold: 0.2
           items:
-            - Midwinter loaf (1 day's rations)
-            - Midwinter loaf (1 day's rations)
+            - Loaf of bread (1 day's rations)
+            - Loaf of bread (1 day's rations)
         is_end: true
-      deal:
+      watch:
         text: >-
-          You push the coin in and remember the loaf. At supper you carry the board
-          round the camp and every fire takes one. Nobody sees which loaf you keep
-          back. You break it open in front of everyone and find the coin, and the
-          camp cheers. Bram gives you two silver for the day's work. The luck silver
-          is yours as well. Once, you can spend it to roll one d20 again.
+          You push the coin into a loaf. Tibba moves the loaves round on the board
+          so that nobody can tell which is which, and you follow the one with the
+          coin the whole time. It goes into the oven third from the left. When they
+          come out she stacks them on the shelf under a cloth, to keep until
+          Midwinter day, and you know where it is in the stack. Bram gives you two
+          silver for the day's work, and Tibba gives you a plain loaf. It's a day's
+          food.
         rewards:
           gold: 0.2
           items:
-            - Luck silver
+            - Loaf of bread (1 day's rations)
         is_end: true
 
   midwinter_cat:
@@ -254,11 +259,10 @@ adventures:
     nodes:
       intro:
         text: >-
-          Asa says the Midwinter Cat comes down off the heights for the last week
+          Asa, the oldest of the highland women, says the Midwinter Cat comes down off the heights for the last week
           of the year. "He takes anyone who's had nothing new to wear since last
           winter," she says, and goes on knitting. Something has left tracks as wide
-          as your hand round Eofa's lean-to two nights running. Eofa asks you to sit
-          up with him and his pig. After midnight a grey cat as long as a man comes
+          as your hand round the lean-to where Eofa the swineherd sleeps with his last pig. He asks you to sit up with them. After midnight a grey cat as long as a man comes
           over the palisade. It looks at the pig.
         choices:
           - label: Walk at it with a branch from the fire
@@ -299,7 +303,7 @@ adventures:
         text: >-
           You go at it. It's faster than you are. It opens your arm from elbow to
           wrist, and you cut it across the shoulder. It goes over the palisade and
-          leaves blood on the stakes. Tibba stitches your arm in the morning. The
+          leaves blood on the stakes. Tibba, the camp's midwife, stitches your arm in the morning. The
           camp gets three silver together for you, and Asa gives you a pair of new
           socks. They're ordinary socks, and warm.
         rewards:
@@ -328,9 +332,8 @@ adventures:
     nodes:
       intro:
         text: >-
-          On Midwinter's eve Wassa carries a stag's skull round the fort on a pole,
-          with a white sheet hanging below it to hide him. Halla carries a bowl of
-          hot ale and Ceola plays his whistle. The Old Stag is owed a drink at every
+          On Midwinter's eve Wassa, the Holtwyn trapper, carries a stag's skull round the fort on a pole,
+          with a white sheet hanging below it to hide him. Halla the brewer carries a bowl of hot ale, and Ceola, a lad from the camp, plays his whistle. The Old Stag is owed a drink at every
           fire, but he has to rhyme his way in. The door of the Wyrm's Head is
           barred. Wassa sings, "Open the door and let him come in, the Old Stag's
           cold and his coat is thin." Brenna sings back through the door, "His coat
@@ -408,7 +411,7 @@ adventures:
     nodes:
       intro:
         text: >-
-          Hunna has melted down every candle end in the fort to make one great
+          Hunna the chandler has melted down every candle end in the fort to make one great
           candle. The lowlanders light it at dusk on Midwinter's eve, and it has to
           burn until dawn. He sets it on the wall at the north-east corner and
           offers you three silver to watch it. After midnight the wind drops.
@@ -428,7 +431,7 @@ adventures:
         text: >-
           You hit it and it bursts. Splinters of ice cut your face and hands. The
           candle is still alight, and it burns until dawn. Hunna pays you three
-          silver. Thora looks at the cuts in the morning. "Ice-imp," she says. "They
+          silver. Thora, the Frostgar Warder, looks at the cuts in the morning. "Ice-imp," she says. "They
           come down with the hard frosts. They burst when they die, so hit them with
           something blunt and cover your face."
         rewards:
@@ -451,7 +454,7 @@ adventures:
           You light a torch from the candle and push it at the thing's face. It
           screams and falls backwards off the wall, and you hear it fly away north.
           It doesn't come back. The candle burns until dawn, and Hunna pays you
-          three silver. "Ice-imp," Thora says when you tell her. "They come down
+          three silver. "Ice-imp," says Thora, the Frostgar Warder, when you tell her. "They come down
           with the hard frosts. They can't stand fire."
         rewards:
           gold: 0.3
@@ -474,7 +477,7 @@ adventures:
     nodes:
       intro:
         text: >-
-          Orm won't keep Midwinter without holly over the door, and he won't go and
+          Orm the goatherd won't keep Midwinter without holly over the door, and he won't go and
           cut it. "I'm not putting a knife in that tree," he says. "You do it." The
           old holly stands in the pines below the north wall. When you reach for the
           first branch, something moves in the leaves. It's as tall as your knee and
@@ -559,12 +562,11 @@ adventures:
     nodes:
       intro:
         text: >-
-          A snowball hits Tidwald on the back of the head as he crosses the
+          A snowball hits Tidwald, the youngest Warder, on the back of the head as he crosses the
           courtyard. A dozen children from the camp are behind a wall of snow by the
           woodpile, with a shirt on a stick for a flag. Tidwald and two other
           Warders start packing snow. "Go down when they hit you," Tidwald tells you
-          quietly. "Hedda's orders. They win." Totta is watching from the steps of
-          the Wyrm's Head.
+          quietly. "Hedda's orders. They win." Totta, the old Warder with the stick, is watching from the steps of the Wyrm's Head.
         choices:
           - label: Join the Warders
             next: warders
@@ -584,7 +586,7 @@ adventures:
         text: >-
           Four of you charge the wall. The children all throw at once, and Tidwald
           goes down with a shout and lies there. You take one in the chest and fall
-          over next to him. One of Pymma's boys puts snow down your collar while
+          over next to him. One of the camp boys puts snow down your collar while
           you're on your back. Hedda comes out of the gatehouse to see what the
           noise is and gets a snowball in the ear. She charges the wall on her own,
           and the children take her prisoner. Afterwards she pays for your supper,
@@ -597,8 +599,7 @@ adventures:
           You build the wall higher and pack snow while the children throw. The
           Warders charge twice and fall over a long way short. Hedda comes out of
           the gatehouse to see what the noise is and gets a snowball in the ear. She
-          charges the wall on her own, and the children take her prisoner. Pymma has
-          three children in the fight. Afterwards she looks at your bare hands and
+          charges the wall on her own, and the children take her prisoner. Pymma, who mends clothes for the camp, has three children in the fight. Afterwards she looks at your bare hands and
           gives you a pair of mittens she'd made to sell. They're ordinary mittens,
           and warm.
         rewards:
