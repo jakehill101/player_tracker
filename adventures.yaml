@@ -219,6 +219,7 @@ adventures:
           items:
             - Loaf of bread (1 day's rations)
             - Loaf of bread (1 day's rations)
+            - "Token: your coin in the luck loaves"
         penalties:
           gold: 0.1
         is_end: true
@@ -242,6 +243,8 @@ adventures:
           know where it is in the stack. Bram gives you two silver for the day's work.
         rewards:
           gold: 0.2
+          items:
+            - "Token: knows the coin loaf"
         is_end: true
 
   midwinter_cat:
@@ -642,21 +645,19 @@ adventures:
 
   midwinter_day:
     name: Midwinter Day
-    description: Midwinter at Fellgard. The luck loaves, the feast, the stories and the boxes.
+    description: Midwinter at Fellgard. The feast, the stories and the boxes.
     available_from: 2026-12-25
     available_until: 2027-01-06
     start_node: intro
     nodes:
       intro:
         text: >-
-          On Midwinter morning Tibba, the camp's midwife, brings the loaves out from
-          under their cloth, and every fire in the fort gets one. A shout goes up
-          from the camp. The youngest child of Pymma, who mends clothes for the
-          camp, has bitten the coin. Whoever finds it sits in Hedda's chair for the
-          day, so at noon a girl of six is at the head of the Warders' table in the
-          Wyrm's Head with her feet off the floor. Brenna has opened the good stores
-          for one meal, and the Midwinter log is burning on the hearth. Where do you
-          sit?
+          At noon on Midwinter day the whole fort eats in the Wyrm's Head. The
+          youngest child of Pymma, who mends clothes for the camp, found the coin in
+          her loaf this morning. Whoever finds it sits in Hedda's chair for the day,
+          so a girl of six is at the head of the Warders' table with her feet off
+          the floor. Brenna has opened the good stores for one meal, and the
+          Midwinter log is burning on the hearth. Where do you sit?
         choices:
           - label: With the Warders
             next: warders
@@ -865,4 +866,68 @@ adventures:
           gold: 1
           items:
             - Jug of Brenna's good ale
+        is_end: true
+
+  luck_loaves_day:
+    name: The Coin in the Loaf
+    description: Midwinter morning. The luck loaves come out from under their cloth.
+    available_from: 2026-12-25
+    available_until: 2027-01-06
+    start_node: intro
+    nodes:
+      intro:
+        text: >-
+          On Midwinter morning Tibba, the camp's midwife, brings the loaves out from
+          under their cloth and carries the board round the fort. Every fire gets
+          one. Whoever finds the coin has luck for the year, and sits in Hedda's
+          chair for the day. Tibba holds the board out to you.
+        choices:
+          - label: Take a loaf
+            next: plain
+          - label: Take a loaf and listen for your own coin
+            next: second
+            needs_item: "Token: your coin in the luck loaves"
+          - label: Take the loaf you've been watching
+            next: knows
+            needs_item: "Token: knows the coin loaf"
+      plain:
+        text: >-
+          You take a loaf and break it. There's no coin in it, and it's good bread.
+          A shout goes up from the camp. The youngest child of Pymma, who mends
+          clothes for the camp, has bitten the coin. Her brothers carry her across
+          the courtyard to the Wyrm's Head and put her in Hedda's chair. Your loaf
+          is a day's food.
+        rewards:
+          items:
+            - Loaf of bread (1 day's rations)
+        is_end: true
+      second:
+        text: >-
+          You take a loaf and break it. There's no coin in it. A shout goes up from
+          the camp, where Pymma's youngest has bitten Tibba's coin, and her brothers
+          carry her off to Hedda's chair. Then there's a second shout. Eofa the
+          swineherd has found yours. He holds it up, and then he shows it to his
+          pig. Nobody knew there were two. Bram, the lowlanders' alderman, finds out
+          whose it was and gives you three silver. Your loaf is a day's food.
+        rewards:
+          gold: 0.3
+          items:
+            - Loaf of bread (1 day's rations)
+        penalties:
+          items:
+            - "Token: your coin in the luck loaves"
+        is_end: true
+      knows:
+        text: >-
+          You take the loaf you watched go into the oven, and the coin is in it.
+          The camp cheers. The chair is yours for the day. Pymma, who mends clothes
+          for the camp, has a girl of six who is looking at the loaf in her own
+          hands and trying not to cry. You put her in Hedda's chair and keep the
+          coin. It's a luck silver. Once, you can spend it to roll one d20 again.
+        rewards:
+          items:
+            - Luck silver
+        penalties:
+          items:
+            - "Token: knows the coin loaf"
         is_end: true

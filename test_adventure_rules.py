@@ -24,6 +24,13 @@ class TestRules(unittest.TestCase):
         self.assertEqual([c["label"] for c in rules.visible_choices(node, "5")], ["a", "b"])
         self.assertEqual([c["label"] for c in rules.visible_choices(node, "6")], ["a"])
 
+    def test_needs_item(self):
+        node = {"choices": [{"label": "a"}, {"label": "b", "needs_item": "Token: x"}]}
+        self.assertEqual([c["label"] for c in rules.visible_choices(node, "5")], ["a"])
+        self.assertEqual([c["label"] for c in rules.visible_choices(node, "5", inventory=["Rope"])], ["a"])
+        self.assertEqual([c["label"] for c in rules.visible_choices(node, "5", inventory=["token: X "])], ["a", "b"])
+        self.assertTrue(rules.is_restricted({"needs_item": "Token: x"}))
+
     def test_dates(self):
         adv = {"available_from": date(2026, 12, 25), "available_until": "2027-01-06"}
         self.assertFalse(rules.is_available(adv, date(2026, 12, 24)))
@@ -61,6 +68,22 @@ class TestAdventureFile(unittest.TestCase):
                 self.assertLessEqual(len(node.get("choices", [])), 25, f"{adv_id}/{node_id}")
                 for c in node.get("choices", []):
                     self.assertLessEqual(len(c["label"]), 80, c["label"])
+
+    def test_tokens_are_given_somewhere_and_taken_back(self):
+        given = set()
+        for adv in self.adventures.values():
+            for node in adv.get("nodes", {}).values():
+                given.update(node.get("rewards", {}).get("items", []))
+        for adv_id, adv in self.adventures.items():
+            nodes = adv.get("nodes", {})
+            for node_id, node in nodes.items():
+                for c in node.get("choices", []):
+                    token = c.get("needs_item")
+                    if not token:
+                        continue
+                    self.assertIn(token, given, f"{adv_id}/{node_id}: nothing gives '{token}'")
+                    taken = nodes[c["next"]].get("penalties", {}).get("items", [])
+                    self.assertIn(token, taken, f"{adv_id}/{c['next']}: '{token}' is never taken back")
 
     def test_dates_parse(self):
         for adv in self.adventures.values():

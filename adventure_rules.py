@@ -7,6 +7,11 @@ In adventures.yaml:
                                      Discord user IDs (or display names) get it.
   available_from: 2026-12-25         on an adventure. Hidden before this date.
   available_until: 2027-01-06        on an adventure. Hidden after this date.
+  needs_item: "Some item"           on one choice. Only shown to a player who
+                                     has that item. Use it to carry a choice over
+                                     from an earlier adventure: give a token item
+                                     there, ask for it here, and take it away again
+                                     with `penalties: items:` on the ending.
 Dates are UK time.
 """
 from datetime import date, datetime
@@ -36,8 +41,20 @@ def _as_date(value):
 
 
 def is_restricted(item) -> bool:
-    """True if this adventure or choice has a players list."""
-    return bool((item or {}).get("players"))
+    """True if this adventure or choice is not open to everyone."""
+    item = item or {}
+    return bool(item.get("players")) or bool(item.get("needs_item"))
+
+
+def has_item(choice, inventory) -> bool:
+    """True if the choice asks for no item, or the player holds the item it asks for."""
+    wanted = (choice or {}).get("needs_item")
+    if not wanted:
+        return True
+    if not inventory:
+        return False
+    held = {str(i).strip().lower() for i in inventory}
+    return str(wanted).strip().lower() in held
 
 
 def allowed_for(item, user_id, display_name="") -> bool:
@@ -64,8 +81,9 @@ def is_available(adventure, today=None) -> bool:
     return True
 
 
-def visible_choices(node, user_id, display_name=""):
-    return [c for c in (node or {}).get("choices", []) if allowed_for(c, user_id, display_name)]
+def visible_choices(node, user_id, display_name="", inventory=None):
+    return [c for c in (node or {}).get("choices", [])
+            if allowed_for(c, user_id, display_name) and has_item(c, inventory)]
 
 
 def can_start(adventure, user_id, display_name="", today=None) -> bool:

@@ -195,7 +195,7 @@ def create_example_adventures():
 class AdventureView(discord.ui.View):
     """View for adventure choices with buttons."""
     
-    def __init__(self, adventure_id: str, node_id: str, user_id: str):
+    def __init__(self, adventure_id: str, node_id: str, user_id: str, inventory=None):
         super().__init__(timeout=300)  # 5 minute timeout
         self.adventure_id = adventure_id
         self.node_id = node_id
@@ -208,7 +208,8 @@ class AdventureView(discord.ui.View):
         
         # Add buttons for each choice
         # Choices with a `players` list are only shown to those players
-        for idx, choice in enumerate(rules.visible_choices(node, user_id)):
+        # and choices with `needs_item` only to players who hold that item
+        for idx, choice in enumerate(rules.visible_choices(node, user_id, inventory=inventory)):
             button = discord.ui.Button(
                 label=choice['label'],
                 emoji=choice.get('emoji'),
@@ -441,7 +442,14 @@ async def show_adventure_node(
             await interaction.response.send_message(embed=embed)
     else:
         # Not an end node, show choices
-        view = AdventureView(adventure_id, node_id, user_id)
+        # Only look the player up if a choice here depends on what they carry
+        inventory = None
+        if any(c.get('needs_item') for c in node.get('choices', [])):
+            try:
+                inventory = storage.get_or_create_player(user_id, interaction.user.display_name).get('inventory')
+            except Exception as e:
+                print(f"Inventory lookup failed for {user_id}, hiding item choices: {e}")
+        view = AdventureView(adventure_id, node_id, user_id, inventory)
         
         if is_followup:
             # Update the message with new choices
