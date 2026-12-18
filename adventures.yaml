@@ -1019,7 +1019,8 @@ adventures:
           hands and trying not to cry. You put her in Hedda's chair and keep the
           coin. It's a lucky silver. Once, you can spend it to roll one d20 again.
         rewards:
-          items:            - Lucky silver
+          items:
+            - Lucky silver
         penalties:
           items:
             - "Token: knows the coin loaf"
@@ -1050,7 +1051,8 @@ adventures:
             players: ["279996223983976448"]
           - label: Stand by the wall
             next: wall
-            players: ["539463525572149248"]          - label: Write the steps down for Candlekeep
+            players: ["539463525572149248"]
+          - label: Write the steps down for Candlekeep
             next: notes
             players: ["1327353808107475025"]
           - label: Show them a Carlinholt dance
