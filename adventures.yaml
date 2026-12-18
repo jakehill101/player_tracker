@@ -7,6 +7,7 @@ adventures:
   night_watch:
     name: A Night on the Wall
     description: Hedda is short of soldiers. Stand a night's watch at the north-east corner of the fort.
+    available_from: 2027-01-07  # back once the Midwinter set closes
     start_node: intro
     nodes:
       intro:
@@ -56,6 +57,7 @@ adventures:
   hilds_well:
     name: Ribbons at the Bridge
     description: Walk down to the stone bridge below the fort, where people tie ribbons to the rowan by the well.
+    available_from: 2027-01-07  # back once the Midwinter set closes
     start_node: intro
     nodes:
       intro:
@@ -98,6 +100,7 @@ adventures:
   stores_rats:
     name: Rats in the Stores
     description: Brenna wants something done about whatever is getting into the stores at night.
+    available_from: 2027-01-07  # back once the Midwinter set closes
     start_node: intro
     nodes:
       intro:
