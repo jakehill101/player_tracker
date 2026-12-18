@@ -163,7 +163,7 @@ adventures:
       intro:
         text: >-
           Bram, the lowlanders' alderman, wants a loaf for every fire in the camp on
-          Midwinter day, the way they had them in Orlyn. One loaf has a silver coin
+          Midwinter day, the way they had them back in Orlyn. One loaf has a silver coin
           baked into it, and whoever finds the coin has luck for the year. Tibba,
           the camp's midwife, is at the bread oven with a board of shaped loaves and
           a trough of dough still to knead. She holds the coin out to you.
@@ -426,6 +426,9 @@ adventures:
           - label: Look at your shadow
             next: shadow
             players: ["279996223983976448"]
+          - label: Cast fire bolt at it
+            next: bolt
+            players: ["1327353808107475025"]
       hit:
         text: >-
           You hit it and it bursts. Splinters of ice cut your face and hands, and the
@@ -469,6 +472,17 @@ adventures:
         rewards:
           gold: 0.3
         is_end: true
+      bolt:
+        text: >-
+          You say the words and a bolt of fire hits it in the chest. It bursts in the
+          air, far enough off that the splinters of ice fall short of you. The candle
+          burns until dawn, and Hunna pays you three silver. "She never even
+          flickered," you tell him. Thora, the Frostgar Warder, heard the bang from
+          the gatehouse. "Ice-imp," she says. "They come down with the hard frosts.
+          Fire's the thing for them."
+        rewards:
+          gold: 0.3
+        is_end: true
 
   holly_for_the_door:
     name: Holly for the Door
@@ -494,9 +508,6 @@ adventures:
           - label: Ask the robin about it
             next: robin
             players: ["1522645441081118835"]
-          - label: Go back and ask Orm for the proper words
-            next: words
-            players: ["1327353808107475025"]
       ask:
         text: >-
           You tell it the holly is for Orm's door. It walks along a branch and taps
@@ -523,8 +534,7 @@ adventures:
           You put the knife away and pull ivy off the pine trunks instead. The twig
           thing watches you from the holly until you've finished. "Ivy," Orm says
           when you get back. He hangs it over the door anyway and pays you one
-          silver. "You could have asked him," he says. "Every old holly has its man,
-          and they like to be asked."
+          silver. "Fair enough I suppose," he says. "I didn't want to anger that thing either."
         rewards:
           gold: 0.1
         is_end: true
@@ -539,20 +549,6 @@ adventures:
           gold: 0.2
           items:
             - Goodberries (6)
-        is_end: true
-      words:
-        text: >-
-          Orm gives you the words and you write them down exactly. Back at the tree
-          you read them out: "Old man, give me some of your green, and you'll have
-          mine when I'm under the ground." The twig thing listens to the end, then
-          taps two boughs with its foot. You cut those, and it drops three red berries into your hand. Orm pays you two silver. You have the charm on paper, word
-          for word. The berries are goodberries. Each one heals 1 hit point and
-          feeds you for a day, and they don't spoil.
-        rewards:
-          gold: 0.2
-          items:
-            - Goodberries (3)
-            - Holly charm (written down)
         is_end: true
 
   snow_fight:
@@ -602,8 +598,7 @@ adventures:
           Warders charge twice and fall over a long way short. Hedda comes out of
           the gatehouse to see what the noise is and gets a snowball in the ear. She
           charges the wall on her own, and the children take her prisoner. Pymma, who mends clothes for the camp, has three children in the fight. Afterwards she looks at your bare hands and
-          gives you a pair of mittens she'd made to sell. They're ordinary mittens,
-          and warm.
+          gives you a pair of mittens she'd made to sell. They're ordinary mittens, but warm.
         rewards:
           items:
             - Wool mittens
@@ -623,22 +618,24 @@ adventures:
       command:
         text: >-
           You get behind the wall and put the biggest children on the ends and the
-          best throwers in the middle. You tell them to hold until you give the
-          word. The Warders charge, you give the word, and all three go down at once
-          without having to pretend. Hedda has come out of the gatehouse to watch,
-          and she has snow in her ear. "I could use you on the wall," she says.
-          Totta had money on a short fight, and he gives you three silver of it.
+          best throwers in the middle. You tell them to hold until you give the word.
+          The Warders charge, you give the word, and all three go down at once without
+          having to pretend. Hedda has come out of the gatehouse to watch, and she has
+          snow in her ear. "I could use you on the wall," she says. Totta had money on
+          a short fight, and he gives you three silver of it. The children reward you
+          with their banner.
         rewards:
           gold: 0.3
+          items:
+            - Shirt flag
         is_end: true
       creep:
         text: >-
           The Warders charge the wall, and you go round behind the woodpile. Nobody
-          looks your way. Tidwald left his helmet on the step. You take it back to
-          the children, and they put it on top of the flagpole. Hedda has come out
-          of the gatehouse to watch, and she has snow in her ear. "He can ask them
-          for it," she says. Totta gives you three silver. "Worth it for his face,"
-          he says.
+          looks your way. Tidwald left his helmet on the step. You take it back to the
+          children, and they put it on top of the flagpole. Hedda has come out of the
+          gatehouse to watch. "He can ask them for it," she says. Tidwald ransoms the
+          helmet back from the children, and they give you three silver as your share.
         rewards:
           gold: 0.3
         is_end: true
@@ -710,6 +707,27 @@ adventures:
             next: wassa
           - label: Tell one of your own
             next: own
+          - label: Tell a tale from the fens
+            next: story_osric
+            players: ["279996223983976448"]
+          - label: Tell your own story as if it were someone else's
+            next: story_mira
+            players: ["539463525572149248"]
+          - label: Tell a tale from far away
+            next: story_vale
+            players: ["1327353808107475025"]
+          - label: Sing something from the Carlinholt
+            next: story_sylphie
+            players: ["177500483500376064"]
+          - label: Tell a tale from the desert nomads
+            next: story_galdir
+            players: ["1327250870282227733"]
+          - label: Tell a tale you read in a ruin
+            next: story_hoppy
+            players: ["701403634184880129"]
+          - label: Tell a gnomes' tale
+            next: story_perry
+            players: ["1522645441081118835"]
       asa:
         text: >-
           Asa, the oldest of the highland women, tells the one about the Maiden. She
@@ -717,8 +735,7 @@ adventures:
           she could come down to him. Every autumn she comes down from the heights
           to look for him, with her white wolf running ahead and the cold coming
           behind. On the longest night she reaches his door. Nobody answers, so she
-          turns for home, and the days start to get longer. "That was four nights
-          ago," Asa says.
+          turns for home, and the days start to get longer.
         choices:
           - label: Wait for the boxes
             next: boxes
@@ -738,6 +755,84 @@ adventures:
           that fits underneath. When you finish, the girl in Hedda's chair orders
           you to tell it again, so you do. Halla the brewer brings your cup back
           full both times.
+        choices:
+          - label: Wait for the boxes
+            next: boxes
+      story_osric:
+        text: >-
+          You tell the one your mother told you. A man lost in the fen at night sees a
+          light over the water and follows it, and by morning it has brought him to
+          dry ground. He goes home and forgets about it. Years later the light is
+          outside his window. In the fens they say the Lantern Man will lead anyone
+          out, and he keeps count. "Did the man go with it?" Ceola asks. Your mother
+          never said.
+        choices:
+          - label: Wait for the boxes
+            next: boxes
+      story_mira:
+        text: >-
+          You tell it as a story about a girl who lived with a witch at the top of a
+          valley and stole for her. You give the witch iron teeth and a house that
+          walks, and you make the girl a princess under a spell. The children like the
+          house best. When you finish, Asa, the oldest of the highland women, is
+          looking at the fire. "There's one like that above the high farms," she says.
+          "Blue as a drowned man. It's her staff you have to watch."
+        choices:
+          - label: Wait for the boxes
+            next: boxes
+      story_vale:
+        text: >-
+          You tell them what Candlekeep teaches about the old empire in the desert.
+          Its wizards lifted whole cities into the sky and lived in them for a
+          thousand years. Then magic failed for the length of a breath, and the cities
+          fell. The hall doesn't believe a word of it. Oslac, the Vigil's lorekeeper,
+          is the only one who doesn't laugh. "The writing on the Gate is theirs," he
+          says.
+        choices:
+          - label: Wait for the boxes
+            next: boxes
+      story_sylphie:
+        text: >-
+          You sing the tenders' song from the Carlinholt. They sing it while they mend
+          the cords strung between the old trees, one verse for each knot. Nobody here
+          knows the words, but Ceola has the tune by the third verse. You stop before
+          the last one. That verse is for when a cord is cut, and it isn't sung
+          indoors. Asa, the oldest of the highland women, asks what happens when one
+          is cut. You tell her you've never seen it.
+        choices:
+          - label: Wait for the boxes
+            next: boxes
+      story_galdir:
+        text: >-
+          You tell the one the nomads tell at the Teeth. The tall stones are the teeth
+          of a giant who lay down in the sand to sleep with his mouth open. The nomads
+          lead their animals round the stones and won't light a fire between them, in
+          case the smoke makes him sneeze. Your father told it to make you laugh. The
+          old herders at the fire aren't laughing. "Vanapagan," says Orm the goatherd.
+          "We say he's under the hills."
+        choices:
+          - label: Wait for the boxes
+            next: boxes
+      story_hoppy:
+        text: >-
+          You tell them about a wall in a fallen city in the sand, where your family
+          dug when you were small. It was a list of cities, cut deep, with a blessing
+          after each name. Near the bottom one name had been chiselled out, blessing
+          and all, and whoever did it had taken care to leave the rest clean. Your
+          mother copied the whole wall. Nobody she showed it to could say which city
+          was missing.
+        choices:
+          - label: Wait for the boxes
+            next: boxes
+      story_perry:
+        text: >-
+          You tell the one every gnome child gets at bedtime. The Spider-Mother sits
+          in the middle of the wood and spins a thread for everyone born under the
+          trees. When you find a web across the path you go round it, because you
+          don't know whose thread it is. A gnome who walked through one came home and
+          found his own bed cold, as if nobody had ever slept in it. The children at
+          the front stop fidgeting. Wassa, the Holtwyn trapper, nods along to all of
+          it.
         choices:
           - label: Wait for the boxes
             next: boxes
@@ -810,8 +905,7 @@ adventures:
         text: >-
           Your box has a gold piece from the garrison's purse, a bottle of oak-gall
           ink and three cut quills. They're from Oslac, the Vigil's lorekeeper.
-          There's a note with them in a small neat hand. It says, "For the
-          catalogue. Spell the names right."
+          There's a note with them in a small neat hand. It says, "For your records. Spell the names right."
         rewards:
           gold: 1
           items:
@@ -845,16 +939,16 @@ adventures:
         is_end: true
       box_hoppy:
         text: >-
-          Your box has a gold piece from the garrison's purse and three white
-          candles from Hunna the chandler. They're the best he has made here. He
-          knows you serve Kelemvor. "One each for the scouts who didn't come back,"
-          he says. "You'll know the words." Each candle burns for an hour.
+          Your box has a gold piece from the garrison's purse and three white candles
+          from Hunna the chandler. Oslac, the Vigil's lorekeeper, has said the Vigil's
+          words over them. No wind or draught will blow them out, and each one burns
+          for four hours. "For wherever you go digging next," Hunna says.
         rewards:
           gold: 1
           items:
-            - White candle
-            - White candle
-            - White candle
+            - Warded candle
+            - Warded candle
+            - Warded candle
         is_end: true
       box_perry:
         text: >-
@@ -923,10 +1017,9 @@ adventures:
           The camp cheers. The chair is yours for the day. Pymma, who mends clothes
           for the camp, has a girl of six who is looking at the loaf in her own
           hands and trying not to cry. You put her in Hedda's chair and keep the
-          coin. It's a luck silver. Once, you can spend it to roll one d20 again.
+          coin. It's a lucky silver. Once, you can spend it to roll one d20 again.
         rewards:
-          items:
-            - Luck silver
+          items:            - Lucky silver
         penalties:
           items:
             - "Token: knows the coin loaf"
@@ -944,8 +1037,7 @@ adventures:
           The highlanders have cleared the benches in the Wyrm's Head for a dance.
           Ceola, a lad from the camp, has his whistle, and Halla the brewer is
           beating time on an empty barrel. The first reel is Strip the Willow. Two
-          lines are forming down the hall, and half the Warders are in them. Brenna
-          has put up a round of cheese for the last couple standing.
+          lines are forming down the hall, and half the Warders are in them. Brenna has put up a wheel of cheese for the last couple standing.
         choices:
           - label: Join the reel
             next: reel
@@ -958,8 +1050,7 @@ adventures:
             players: ["279996223983976448"]
           - label: Stand by the wall
             next: wall
-            players: ["539463525572149248"]
-          - label: Write the steps down first
+            players: ["539463525572149248"]          - label: Write the steps down for Candlekeep
             next: notes
             players: ["1327353808107475025"]
           - label: Show them a Carlinholt dance
@@ -1000,7 +1091,7 @@ adventures:
           Hedda looks at your hand for a moment, then puts down her cup. She dances
           the reel without a wrong step and without smiling, and the Warders forget
           their own feet watching her. "It's a long time since I did that," she says
-          afterwards. "Tell nobody I enjoyed it." She has your suppers put on the
+          afterwards. "Don't tell anyone I enjoyed it." She has your suppers put on the
           garrison's tally for the week, which saves you five silver.
         rewards:
           gold: 0.5
@@ -1021,7 +1112,7 @@ adventures:
           goes sunwise round the hearth, to turn the year, and nobody needs to know
           any steps. She doesn't let go until it's over. Afterwards her mother,
           Pymma, who mends clothes for the camp, gives you a scarf she'd made to
-          sell. It's an ordinary scarf, and warm.
+          sell. It's an ordinary scarf, but warm.
         rewards:
           items:
             - Wool scarf
@@ -1054,7 +1145,7 @@ adventures:
           high farms you dance over them before a fight, and if your feet touch
           neither one you'll come home from it. You dance the whole tune over the
           spears without touching them, and then you do it again faster. Geir picks
-          them up. "You'll come home, then," he says. The highlanders had four
+          them up. "You'll come home a hero then," he says. The highlanders had four
           silver wagered against you, and they pay up.
         rewards:
           gold: 0.4
