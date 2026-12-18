@@ -145,3 +145,1033 @@ adventures:
         penalties:
           gold: 0.5
         is_end: true
+
+  # ---- Midwinter set (December 2026) ----
+  # Choices with `players:` are only shown to that player. Discord IDs:
+  #   Harry 279996223983976448 (Osric)    Tara 539463525572149248 (Mira)
+  #   Abi 1327353808107475025 (Vale)      Leo 177500483500376064 (Sylphie)
+  #   Lottie 1327250870282227733 (Galdir) Siret 701403634184880129 (Hoppy)
+  #   Chris L 1522645441081118835 (Perry)
+
+  luck_loaf:
+    name: The Luck Loaf
+    description: Bram wants a Midwinter loaf for every fire in the camp, and one of them gets a silver coin baked into it.
+    available_from: 2026-12-23
+    available_until: 2027-01-06
+    start_node: intro
+    nodes:
+      intro:
+        text: >-
+          Bram, the lowlanders' alderman, wants a loaf for every fire in the camp on
+          Midwinter day, the way they had them back in Orlyn. One loaf has a silver coin
+          baked into it, and whoever finds the coin has luck for the year. Tibba,
+          the camp's midwife, is at the bread oven with a board of shaped loaves and
+          a trough of dough still to knead. She holds the coin out to you.
+          "Somebody else has to put it in," she says.
+        choices:
+          - label: Push it into a loaf without looking
+            next: blind
+          - label: Put it in the smallest loaf
+            next: small
+          - label: Put in a second coin from your own purse (1 sp)
+            next: second
+            requirement:
+              gold: 0.1
+          - label: Knead the rest of the dough yourself
+            next: knead
+            players: ["1327250870282227733"]
+          - label: Push it in, then watch Tibba's hands
+            next: watch
+            players: ["539463525572149248"]
+      blind:
+        text: >-
+          You shut your eyes and push the coin into a loaf. Tibba moves the loaves
+          round on the board and puts them in the oven. Nobody knows which one has the
+          coin now. When they come out she stacks them on the shelf under a cloth
+          until Midwinter day. Bram gives you two silver for the day's work, and Tibba
+          gives you a plain loaf from the end of the dough. It's a day's food.
+        rewards:
+          gold: 0.2
+          items:
+            - Loaf of bread (1 day's rations)
+        is_end: true
+      small:
+        text: >-
+          You push the coin into the smallest loaf on the board. "The small ones go to
+          the children," Tibba says. "I didn't see that." The loaves go on the shelf
+          under a cloth until Midwinter day. Bram gives you two silver for the day's
+          work. Tibba gives you a roll of clean linen from her bag. It works once as a
+          healer's kit, to stop someone bleeding to death.
+        rewards:
+          gold: 0.2
+          items:
+            - Tibba's bandage (1 use of a healer's kit)
+        is_end: true
+      second:
+        text: >-
+          You push Tibba's coin into one loaf and a silver of your own into another.
+          "Two lucky ones this year," she says, and she tells everyone who comes past
+          the oven. The loaves go on the shelf under a cloth until Midwinter day. Bram
+          hears about it and gives you three silver for the day's work. Tibba gives
+          you two plain loaves. Each is a day's food.
+        rewards:
+          gold: 0.3
+          items:
+            - Loaf of bread (1 day's rations)
+            - Loaf of bread (1 day's rations)
+            - "Token: your coin in the luck loaves"
+        penalties:
+          gold: 0.1
+        is_end: true
+      knead:
+        text: >-
+          You knead the whole trough yourself. Tibba watches you lift the dough and
+          turn it, and she stops giving advice. Your loaves come out higher than hers.
+          She pushes the coin into one of them while your back is turned, and they all
+          go on the shelf under a cloth until Midwinter day. "He did the work of two,"
+          she tells Bram, and Bram gives you four silver. "Come back tomorrow," she
+          says.
+        rewards:
+          gold: 0.4
+        is_end: true
+      watch:
+        text: >-
+          You push the coin into a loaf. Tibba moves the loaves round on the board so
+          that nobody can tell which is which, and you follow the one with the coin
+          the whole time. It goes into the oven third from the left. When they come
+          out she stacks them on the shelf under a cloth until Midwinter day, and you
+          know where it is in the stack. Bram gives you two silver for the day's work.
+        rewards:
+          gold: 0.2
+          items:
+            - "Token: knows the coin loaf"
+        is_end: true
+
+  midwinter_cat:
+    name: The Midwinter Cat
+    description: Something has left big tracks round Eofa's lean-to two nights running. He wants someone to sit up with him and his pig.
+    available_from: 2026-12-20
+    available_until: 2027-01-06
+    start_node: intro
+    nodes:
+      intro:
+        text: >-
+          Asa, the oldest of the highland women, says the Midwinter Cat comes down off the heights for the last week
+          of the year. "He takes anyone who's had nothing new to wear since last
+          winter," she says, and goes on knitting. Something has left tracks as wide
+          as your hand round the lean-to where Eofa the swineherd sleeps with his last pig. He asks you to sit up with them. After midnight a grey cat as long as a man comes
+          over the palisade. It looks at the pig.
+        choices:
+          - label: Walk at it with a branch from the fire
+            next: fire
+          - label: Throw it the meat from your pack
+            next: meat
+          - label: Attack it
+            next: fight
+          - label: Hold out your hand
+            next: hand
+            players: ["177500483500376064"]
+      fire:
+        text: >-
+          You pull a burning branch out of the fire and walk at the cat. It flattens
+          its ears and backs away to the palisade, then goes over. It comes back the
+          next night and the night after, and you see it off the same way each time.
+          After that it stops coming. Eofa has no money, so the camp gets five silver
+          together for your three nights.
+        rewards:
+          gold: 0.5
+        is_end: true
+      meat:
+        text: >-
+          You throw it the salt pork from your pack. The cat eats it where it falls
+          and watches you while it eats. Then it goes back over the palisade, and it
+          doesn't come again. "My mother put a bowl out for him every year," Asa says
+          in the morning. She gives you a pair of new socks. Then she rubs her knee
+          and tells you there'll be heavy snow before the year is out. The socks are
+          ordinary, and warm.
+        rewards:
+          items:
+            - New wool socks
+        is_end: true
+      fight:
+        text: >-
+          You go at it. It's faster than you are. It opens your arm from elbow to
+          wrist, and you cut it across the shoulder. It goes over the palisade and
+          leaves blood on the stakes, and it doesn't come again. Tibba, the camp's
+          midwife, stitches your arm in the morning. The camp gets three silver
+          together for you. Asa won't look at you. "You don't put a blade in him," she
+          says. "Not at Midwinter."
+        rewards:
+          gold: 0.3
+        is_end: true
+      hand:
+        text: >-
+          You hold out your hand. The cat comes over and smells your fingers, then
+          pushes its head into your palm. It lies down against your legs and stays
+          there most of the night. Eofa doesn't move. Before dawn the cat goes back
+          over the palisade. In the morning there's a dead ptarmigan on your
+          blanket, which is a day's food. Eofa swears he'll tell nobody. Asa gives
+          you a pair of new socks anyway. They're ordinary socks, and warm.
+        rewards:
+          items:
+            - Ptarmigan (1 day's rations)
+            - New wool socks
+        is_end: true
+
+  old_stag:
+    name: The Old Stag
+    description: Wassa is taking a stag's skull round the fort on Midwinter's eve, and Brenna has barred the door of the Wyrm's Head.
+    available_from: 2026-12-24
+    available_until: 2027-01-06
+    start_node: intro
+    nodes:
+      intro:
+        text: >-
+          On Midwinter's eve Wassa, the Holtwyn trapper, carries a stag's skull round the fort on a pole,
+          with a white sheet hanging below it to hide him. Halla the brewer carries a bowl of hot ale, and Ceola, a lad from the camp, plays his whistle. The Old Stag is owed a drink at every
+          fire, but he has to rhyme his way in. The door of the Wyrm's Head is
+          barred. Wassa sings, "Open the door and let him come in, the Old Stag's
+          cold and his coat is thin." Brenna sings back through the door, "His coat
+          is thin for he's nothing but bone, so take your dead deer and leave me
+          alone."
+        choices:
+          - label: Sing the next verse yourself
+            next: verse
+          - label: Get under the sheet and work the jaws
+            next: jaws
+          - label: Sing for Brenna's side
+            next: brenna
+          - label: Take up the tune with Ceola
+            next: tune
+            players: ["279996223983976448"]
+          - label: Take the pole and make the Stag jump
+            next: jump
+            players: ["701403634184880129"]
+      verse:
+        text: >-
+          You sing, "He's walked from Hartlaas on four dead feet, and all that he
+          asks is a drink and a seat." The courtyard cheers. Nobody inside has an
+          answer, and Brenna lifts the bar. The Old Stag goes in and Halla holds the
+          bowl up to his jaws. A hat goes round the tables for the Stag's party, and
+          three silver from it are yours.
+        rewards:
+          gold: 0.3
+        is_end: true
+      jaws:
+        text: >-
+          Wassa gives you the pole and the sheet. You can see nothing under it but
+          your own feet. You snap the jaws at the door after every line, and the
+          children in the courtyard scream each time. "Get him in before he bites
+          someone," Brenna says, and lifts the bar. Two silver from the hat are
+          yours. Afterwards Wassa tells you the Holtwyn ask the Old Stag before they
+          take a deer in Hartlaas. "If the path keeps turning you round," he says,
+          "you didn't ask well enough."
+        rewards:
+          gold: 0.2
+        is_end: true
+      brenna:
+        text: >-
+          You answer Wassa's next verse from the crowd, on Brenna's side. He answers
+          you, and you answer him. After nine verses he has nothing left that rhymes
+          with "deer", and the door stays barred. The Old Stag bows to it and goes off
+          to get his drink at the camp fire. Brenna opens up once he's gone. "That's a
+          bowl of the good ale saved," she says, and gives you four silver.
+        rewards:
+          gold: 0.4
+        is_end: true
+      tune:
+        text: >-
+          You pick up the tune with Ceola and push it faster. Wassa has to sing
+          quicker to keep up, and the people inside can't find their rhymes in time.
+          Brenna lifts the bar and the Old Stag goes in for his drink. You and Ceola
+          play until the fire is low. Four silver from the hat are yours.
+        rewards:
+          gold: 0.4
+        is_end: true
+      jump:
+        text: >-
+          Wassa gives you the pole and the sheet. The Old Stag backs across the
+          courtyard, runs at the hall and jumps higher than the door. The children
+          scream. Brenna opens the door a hand's width to see what's happening, and
+          the Stag puts his head through the gap. He gets his drink. "He's never
+          jumped before," Wassa says. "They'll want it every year now." Three silver
+          from the hat are yours.
+        rewards:
+          gold: 0.3
+        is_end: true
+
+  midwinter_light:
+    name: The Midwinter Light
+    description: Hunna has made a candle that has to burn on the wall all night. He'll pay someone to watch it.
+    available_from: 2026-12-21
+    available_until: 2027-01-06
+    start_node: intro
+    nodes:
+      intro:
+        text: >-
+          Hunna the chandler has melted down every candle end in the fort to make one great
+          candle. The lowlanders light it at dusk on the longest night of the
+          year, and it has to
+          burn until dawn. He sets it on the wall at the north-east corner and
+          offers you three silver to watch it. After midnight the wind drops.
+          Something lands on the palisade beside you. It's the size of a child, with
+          wings, and it's made of ice. It leans towards the candle and blows.
+        choices:
+          - label: Hit it
+            next: hit
+          - label: Stand between it and the candle
+            next: shield
+          - label: Light a torch from the candle and push it in its face
+            next: torch
+          - label: Look at your shadow
+            next: shadow
+            players: ["279996223983976448"]
+          - label: Cast fire bolt at it
+            next: bolt
+            players: ["1327353808107475025"]
+      hit:
+        text: >-
+          You hit it and it bursts. Splinters of ice cut your face and hands, and the
+          blast puts the candle out. You get it lit again from your tinderbox. Hunna
+          saw it go dark from the camp, and he pays you two silver. Thora, the
+          Frostgar Warder, looks at the cuts in the morning. "Ice-imp," she says.
+          "They come down with the hard frosts. They burst when they die, so hit them
+          with something blunt and cover your face."
+        rewards:
+          gold: 0.2
+        is_end: true
+      shield:
+        text: >-
+          You stand over the candle with your cloak held open. The thing blows on
+          your back until the wool is stiff with frost. It tries from one side and
+          then the other. Some time before dawn it flies off towards the mountains.
+          The candle is a stub by then, and still alight. Hunna pays you three
+          silver and gives you one of his own candles. It burns for an hour.
+        rewards:
+          gold: 0.3
+          items:
+            - Tallow candle
+        is_end: true
+      torch:
+        text: >-
+          You light a torch from the candle and push it at the thing's face. It
+          screams and falls backwards off the wall, and you hear it fly away north.
+          It doesn't come back. The candle burns until dawn, and Hunna pays you
+          three silver. "Ice-imp," says Thora, the Frostgar Warder, when you tell her. "They come down
+          with the hard frosts. They can't stand fire."
+        rewards:
+          gold: 0.3
+        is_end: true
+      shadow:
+        text: >-
+          The candle throws your shadow along the wall in the shape of a dog. The
+          ice thing sees it and stops blowing. The shadow walks towards it along the
+          stones. The thing backs away to the edge of the candlelight and flies off.
+          The shadow comes back and lies down at your feet, and it stays there until
+          the sky is grey and the candle is a stub. Hunna pays you three silver.
+        rewards:
+          gold: 0.3
+        is_end: true
+      bolt:
+        text: >-
+          You say the words and a bolt of fire hits it in the chest. It bursts in the
+          air, far enough off that the splinters of ice fall short of you. The candle
+          burns until dawn, and Hunna pays you three silver. "She never even
+          flickered," you tell him. Thora, the Frostgar Warder, heard the bang from
+          the gatehouse. "Ice-imp," she says. "They come down with the hard frosts.
+          Fire's the thing for them."
+        rewards:
+          gold: 0.3
+        is_end: true
+
+  holly_for_the_door:
+    name: Holly for the Door
+    description: Orm wants holly over the door for Midwinter, but he won't cut it himself.
+    available_from: 2026-12-22
+    available_until: 2027-01-06
+    start_node: intro
+    nodes:
+      intro:
+        text: >-
+          Orm the goatherd won't keep Midwinter without holly over the door, and he won't go and
+          cut it. "I'm not putting a knife in that tree," he says. "You do it." The
+          old holly stands in the pines below the north wall. When you reach for the
+          first branch, something moves in the leaves. It's as tall as your knee and
+          made of twigs, with holly leaves for hair. It's looking at your knife.
+        choices:
+          - label: Tell it what you've come for and ask
+            next: ask
+          - label: Cut what you came for
+            next: cut
+          - label: Put the knife away and take ivy instead
+            next: ivy
+          - label: Ask the robin about it
+            next: robin
+            players: ["1522645441081118835"]
+      ask:
+        text: >-
+          You tell it the holly is for Orm's door. It walks along a branch and taps
+          two boughs with its foot. You cut those two, and it drops three red berries into your hand. "He let you?" Orm says. He pays you two silver and looks
+          at the berries. "Those aren't holly. Keep them." They're goodberries. Each
+          one heals 1 hit point and feeds you for a day, and they don't spoil.
+        rewards:
+          gold: 0.2
+          items:
+            - Goodberries (3)
+        is_end: true
+      cut:
+        text: >-
+          You cut an armful. The twig thing follows you along the branches, scolding
+          like a wren, and it's still scolding when you drag the bundle away up the
+          slope. Orm hangs the holly over the door and pays you three silver. For a
+          week you find holly leaves in your boots every morning. "That's him," Orm
+          says. "He'll get tired of it."
+        rewards:
+          gold: 0.3
+        is_end: true
+      ivy:
+        text: >-
+          You put the knife away and pull ivy off the pine trunks instead. The twig
+          thing watches you from the holly until you've finished. "Ivy," Orm says
+          when you get back. He hangs it over the door anyway and pays you one
+          silver. "Fair enough I suppose," he says. "I didn't want to anger that thing either."
+        rewards:
+          gold: 0.1
+        is_end: true
+      robin:
+        text: >-
+          There's a robin on the top branch. It tells you the twig thing has lived
+          in the holly longer than any robin remembers, and that it likes sweet
+          things. You open your crock of honey and hold some out on a twig. After
+          that it lets you cut what you want, and it fills your hand with red berries. There are six. Orm pays you two silver. The berries are goodberries. Each one
+          heals 1 hit point and feeds you for a day, and they don't spoil.
+        rewards:
+          gold: 0.2
+          items:
+            - Goodberries (6)
+        is_end: true
+
+  snow_fight:
+    name: Snow in the Courtyard
+    description: The camp children have started a snow fight with the Warders.
+    available_from: 2026-12-19
+    available_until: 2027-01-06
+    start_node: intro
+    nodes:
+      intro:
+        text: >-
+          A snowball hits Tidwald, the youngest Warder, on the back of the head as he crosses the
+          courtyard. A dozen children from the camp are behind a wall of snow by the
+          woodpile, with a shirt on a stick for a flag. Tidwald and two other
+          Warders start packing snow. "Go down when they hit you," Tidwald tells you
+          quietly. "Hedda's orders. They win." Totta, the old Warder with the stick, is watching from the steps of the Wyrm's Head.
+        choices:
+          - label: Join the Warders
+            next: warders
+          - label: Join the children
+            next: children
+          - label: Bet Totta a silver that Hedda joins in (1 sp)
+            next: bet
+            requirement:
+              gold: 0.1
+          - label: Take command of the children
+            next: command
+            players: ["1327250870282227733"]
+          - label: Creep round behind the Warders
+            next: creep
+            players: ["539463525572149248"]
+      warders:
+        text: >-
+          Four of you charge the wall. The children all throw at once, and Tidwald
+          goes down with a shout and lies there. You take one in the chest and fall
+          over next to him. The children take you both prisoner and put you to work
+          building their wall higher. Hedda comes out of the gatehouse to see what the
+          noise is and gets a snowball in the ear. She charges the wall to get you
+          back, and they take her as well. She pays for the prisoners' supper, which
+          saves you two silver.
+        rewards:
+          gold: 0.2
+        is_end: true
+      children:
+        text: >-
+          You build the wall higher and pack snow while the children throw. The
+          Warders charge twice and fall over a long way short. Hedda comes out of
+          the gatehouse to see what the noise is and gets a snowball in the ear. She
+          charges the wall on her own, and the children take her prisoner. Pymma, who mends clothes for the camp, has three children in the fight. Afterwards she looks at your bare hands and
+          gives you a pair of mittens she'd made to sell. They're ordinary mittens, but warm.
+        rewards:
+          items:
+            - Wool mittens
+        is_end: true
+      bet:
+        text: >-
+          Totta takes the bet and cuts a notch in his stick. "She's got the watch
+          list to do," he says. The Warders charge twice and fall over a long way
+          short. Then Hedda comes out of the gatehouse to see what the noise is and
+          gets a snowball in the ear. She charges the wall on her own, and the
+          children take her prisoner. Totta pays you three silver.
+        rewards:
+          gold: 0.3
+        penalties:
+          gold: 0.1
+        is_end: true
+      command:
+        text: >-
+          You get behind the wall and put the biggest children on the ends and the
+          best throwers in the middle. You tell them to hold until you give the word.
+          The Warders charge, you give the word, and all three go down at once without
+          having to pretend. Hedda has come out of the gatehouse to watch, and she has
+          snow in her ear. "I could use you on the wall," she says. Totta had money on
+          a short fight, and he gives you three silver of it. The children reward you
+          with their banner.
+        rewards:
+          gold: 0.3
+          items:
+            - Shirt flag
+        is_end: true
+      creep:
+        text: >-
+          The Warders charge the wall, and you go round behind the woodpile. Nobody
+          looks your way. Tidwald left his helmet on the step. You take it back to the
+          children, and they put it on top of the flagpole. Hedda has come out of the
+          gatehouse to watch. "He can ask them for it," she says. Tidwald ransoms the
+          helmet back from the children, and they give you three silver as your share.
+        rewards:
+          gold: 0.3
+        is_end: true
+
+  midwinter_day:
+    name: Midwinter Day
+    description: Midwinter at Fellgard. The feast, the stories and the boxes.
+    available_from: 2026-12-25
+    available_until: 2027-01-06
+    start_node: intro
+    nodes:
+      intro:
+        text: >-
+          At noon on Midwinter day the whole fort eats in the Wyrm's Head. The
+          youngest child of Pymma, who mends clothes for the camp, found the coin in
+          her loaf this morning. Whoever finds it sits in Hedda's chair for the day,
+          so a girl of six is at the head of the Warders' table with her feet off
+          the floor. Brenna has opened the good stores for one meal, and the
+          Midwinter log is burning on the hearth. Where do you sit?
+        choices:
+          - label: With the Warders
+            next: warders
+          - label: With the lowlanders
+            next: lowlanders
+          - label: With the highlanders
+            next: highlanders
+      warders:
+        text: >-
+          You sit with the Warders. The girl in Hedda's chair orders Hedda to pour
+          the ale, and Hedda does it. Tidwald, the youngest Warder, wants to know
+          everything you've killed. Sweyn, who stands the north-east lookout, talks
+          about the beacon on the shoulder of the mountain. "Not been lit in a
+          month," he says. "And nobody's come down from it." Nobody at the table has
+          been spared to go and look.
+        choices:
+          - label: Stay for the stories
+            next: fire
+      lowlanders:
+        text: >-
+          You sit with the lowlanders from the camp. There is more food on the table
+          than they have seen since Orlyn, and for a while nobody talks. Then Hunna
+          the chandler tells you he could light the whole fort if someone brought
+          him tallow. Mucel, the big man who carries water for the camp, says he'd
+          carry for you too, if you're going out and paying. "I can carry," he says.
+          "I don't fight."
+        choices:
+          - label: Stay for the stories
+            next: fire
+      highlanders:
+        text: >-
+          You sit with the highlanders. Halla the brewer keeps your cup full and
+          tells you what's wrong with lowland bread. Geir, a spearman with the badge
+          cut off his cloak, says he knows the high paths and the Frostgar
+          way-cairns, and he'd guide you for a wage. Orm the goatherd says he
+          wouldn't go up there for any wage this side of spring.
+        choices:
+          - label: Stay for the stories
+            next: fire
+      fire:
+        text: >-
+          When the food is gone the benches are pulled round the hearth. The log has
+          burned down to a red bed with one end still whole. Ceola, a lad from the
+          camp, plays his whistle quietly. People are asking each other for stories.
+          Whose do you ask for?
+        choices:
+          - label: Asa's
+            next: asa
+          - label: Wassa's
+            next: wassa
+          - label: Tell one of your own
+            next: own
+          - label: Tell a tale from the fens
+            next: story_osric
+            players: ["279996223983976448"]
+          - label: Tell your own story as if it were someone else's
+            next: story_mira
+            players: ["539463525572149248"]
+          - label: Tell a tale from far away
+            next: story_vale
+            players: ["1327353808107475025"]
+          - label: Sing something from the Carlinholt
+            next: story_sylphie
+            players: ["177500483500376064"]
+          - label: Tell a tale from the desert nomads
+            next: story_galdir
+            players: ["1327250870282227733"]
+          - label: Tell them about the fallen cities
+            next: story_hoppy
+            players: ["701403634184880129"]
+          - label: Tell a gnomes' tale
+            next: story_perry
+            players: ["1522645441081118835"]
+      asa:
+        text: >-
+          Asa, the oldest of the highland women, tells the one about the Maiden. She
+          is the Old Woman's daughter, and she loved a Frostgar man who died before
+          she could come down to him. Every autumn she comes down from the heights
+          to look for him, with her white wolf running ahead and the cold coming
+          behind. On the longest night she reaches his door. Nobody answers, so she
+          turns for home, and the days start to get longer.
+        choices:
+          - label: Wait for the boxes
+            next: boxes
+      wassa:
+        text: >-
+          Wassa, the Holtwyn trapper, tells the one about the hunter who took a deer
+          in Hartlaas without asking the Old Stag. The path brought him back to the
+          same oak three days running. On the third night he left the best cut of
+          the deer at the foot of the oak, and in the morning the path took him
+          home. "That was my uncle," Wassa says. "He still leaves the best cut."
+        choices:
+          - label: Wait for the boxes
+            next: boxes
+      own:
+        text: >-
+          You tell one of your own. The hall is quiet for it, and Ceola finds a tune
+          that fits underneath. When you finish, the girl in Hedda's chair orders
+          you to tell it again, so you do. Halla the brewer brings your cup back
+          full both times.
+        choices:
+          - label: Wait for the boxes
+            next: boxes
+      story_osric:
+        text: >-
+          You tell the one your mother told you. A man lost in the fen at night sees a
+          light over the water and follows it, and by morning it has brought him to
+          dry ground. He goes home and forgets about it. Years later the light is
+          outside his window. In the fens they say the Lantern Man will lead anyone out, but he keeps
+          count and comes knocking at the end. "Did the man go with it?" Ceola asks. Your mother
+          never said.
+        choices:
+          - label: Wait for the boxes
+            next: boxes
+      story_mira:
+        text: >-
+          You tell it as a story about a girl who lived with a witch at the top of a
+          valley and stole for her. You give the witch iron teeth and a house that
+          walks, and you make the girl a princess under a spell. The children like the
+          house best. When you finish, Asa, the oldest of the highland women, is
+          looking at the fire. "There's one like that above the high farms," she says.
+          "Blue as a drowned man. It's her staff you have to watch."
+        choices:
+          - label: Wait for the boxes
+            next: boxes
+      story_vale:
+        text: >-
+          You tell them how Midwinter is kept on the Sword Coast. It falls a month
+          later there. The lords feast and renew their alliances for the year, and the
+          common folk call it Deadwinter Day and drink to the people the cold took.
+          The hall likes the second part better, and drinks to it. Hedda puts her cup
+          down. "The clans used to come to Orlyn at Midwinter and swear to the king,"
+          she says. "Nobody has sworn to anybody this year."
+        choices:
+          - label: Wait for the boxes
+            next: boxes
+      story_sylphie:
+        text: >-
+          You sing the tenders' song from the Carlinholt. They sing it while they mend
+          the cords strung between the old trees, one verse for each knot. Nobody here
+          knows the words, but Ceola has the tune by the third verse. You stop before
+          the last one. That verse is for when a cord is cut, and it isn't sung
+          indoors. Asa, the oldest of the highland women, asks what happens when one
+          is cut. You tell her you've never seen it.
+        choices:
+          - label: Wait for the boxes
+            next: boxes
+      story_galdir:
+        text: >-
+          You tell the one the nomads tell at the Teeth. The tall stones are the teeth
+          of a giant who lay down in the sand to sleep with his mouth open. The nomads
+          lead their animals round the stones and won't light a fire between them, in
+          case the smoke makes him sneeze. Your father told it to make you laugh. The
+          old herders at the fire aren't laughing. "Vanapagan," says Orm the goatherd.
+          "Here, we say he sleeps under the hills."
+        choices:
+          - label: Wait for the boxes
+            next: boxes
+      story_hoppy:
+        text: >-
+          You tell them about the fallen cities in the sand beyond the mountains,
+          where your family dug when you were small. Wizards built them and lifted
+          them into the sky, and they all came down on the same day. You have climbed
+          through streets that lie on their sides, and slept in a tower with its door
+          in the ceiling. The hall doesn't believe half of it. Oslac, the Vigil's
+          lorekeeper, is the only one who doesn't laugh.
+        choices:
+          - label: Wait for the boxes
+            next: boxes
+      story_perry:
+        text: >-
+          You tell the one every gnome child gets at bedtime. The Spider-Mother sits
+          in the middle of the wood and spins a thread for everyone born under the
+          trees. When you find a web across the path you go round it, because you
+          don't know whose thread it is. A gnome who walked through one came home and
+          found his own bed cold, as if nobody had ever slept in it. The children at
+          the front stop fidgeting. Wassa, the Holtwyn trapper, nods along to all of
+          it.
+        choices:
+          - label: Wait for the boxes
+            next: boxes
+      boxes:
+        text: >-
+          Late in the evening Brenna bangs a cup on the table. At Fellgard the
+          garrison gives a Midwinter box to everyone who has done the fort a service
+          that year, and this year that is more people than usual. While she is
+          calling the names a wolf howls once, a long way up the mountain. The
+          highlanders stop talking. "That's her turning for home," Asa says. Then
+          Brenna calls your name.
+        choices:
+          - label: Open your box
+            next: box
+          - label: Open the box marked for Osric
+            next: box_osric
+            players: ["279996223983976448"]
+          - label: Open the box marked for Mira
+            next: box_mira
+            players: ["539463525572149248"]
+          - label: Open the box marked for Vale
+            next: box_vale
+            players: ["1327353808107475025"]
+          - label: Look at the holly by your cup
+            next: box_sylphie
+            players: ["177500483500376064"]
+          - label: Open the box marked for Galdir
+            next: box_galdir
+            players: ["1327250870282227733"]
+          - label: Open the box marked for Hoppy
+            next: box_hoppy
+            players: ["701403634184880129"]
+          - label: Open the box marked for Perry
+            next: box_perry
+            players: ["1522645441081118835"]
+      box:
+        text: >-
+          Your box has a gold piece from the garrison's purse and a parcel of what
+          was left of the feast, wrapped in cloth. The parcel is two days' food.
+          Hedda has her chair back by now, and she lifts her cup to you across the
+          hall.
+        rewards:
+          gold: 1
+          items:
+            - Feast leftovers (2 days' rations)
+        is_end: true
+      box_osric:
+        text: >-
+          Your box has a gold piece from the garrison's purse and a whistle cut from
+          a goose's wing bone. Ceola made it. "It's better than mine," he says. "I
+          made mine first." You try it, and it is. The benches ask for one more tune
+          before bed, and you give them one.
+        rewards:
+          gold: 1
+          items:
+            - Bone whistle
+        is_end: true
+      box_mira:
+        text: >-
+          Your box has a gold piece from the garrison's purse and a pouch of waxed
+          leather with a drawstring. It's from Tova, the scout you brought home from
+          the cave. Whatever is inside the pouch stays dry, even under water. "I
+          heard about the footbridge," she says.
+        rewards:
+          gold: 1
+          items:
+            - Waxed pouch (keeps its contents dry)
+        is_end: true
+      box_vale:
+        text: >-
+          Your box has a gold piece from the garrison's purse, a bottle of oak-gall
+          ink and three cut quills. They're from Oslac, the Vigil's lorekeeper.
+          There's a note with them in a small neat hand. It says, "For your records. Spell the names right."
+        rewards:
+          gold: 1
+          items:
+            - Bottle of ink
+            - Quills (3)
+        is_end: true
+      box_sylphie:
+        text: >-
+          There's a box for you with a gold piece from the garrison's purse in it.
+          Somebody has also laid a sprig of holly by your cup. It's wrapped in
+          spider web so fine and so thick that it looks frosted, and nobody at the
+          table saw who put it there. The web comes away in one piece, as a cord
+          about ten feet long. It's thinner than a bootlace and it will hold your
+          weight. Faelyn said the spiders were busy this year.
+        rewards:
+          gold: 1
+          items:
+            - Spider-silk cord (10 ft, holds your weight)
+        is_end: true
+      box_galdir:
+        text: >-
+          Your box is too short for what goes with it, so the javelin is leaning
+          against the wall behind it with a ribbon round the shaft. It's a Warder's
+          javelin with an ash shaft and a good head. The gold piece from the
+          garrison's purse is in the box. "You throw better than mine do," Hedda
+          says. "Don't tell them."
+        rewards:
+          gold: 1
+          items:
+            - Javelin
+        is_end: true
+      box_hoppy:
+        text: >-
+          Your box has a gold piece from the garrison's purse and three white candles
+          from Hunna the chandler. Oslac, the Vigil's lorekeeper, has said the Vigil's
+          words over them. No wind or draught will blow them out, and each one burns
+          for four hours. "For wherever you go digging next," Hunna says.
+        rewards:
+          gold: 1
+          items:
+            - Warded candle
+            - Warded candle
+            - Warded candle
+        is_end: true
+      box_perry:
+        text: >-
+          Your box has a gold piece from the garrison's purse and a stone jug with
+          the stopper tied down. It's the good ale, from the barrel Brenna keeps for
+          herself. She has stopped saying you robbed her stores, and she doesn't say
+          sorry. "Drink it before it turns," she says. It's enough for one evening.
+        rewards:
+          gold: 1
+          items:
+            - Jug of Brenna's good ale
+        is_end: true
+
+  luck_loaves_day:
+    name: The Coin in the Loaf
+    description: Midwinter morning. The luck loaves come out from under their cloth.
+    available_from: 2026-12-25
+    available_until: 2027-01-06
+    start_node: intro
+    nodes:
+      intro:
+        text: >-
+          On Midwinter morning Tibba, the camp's midwife, brings the loaves out from
+          under their cloth and carries the board round the fort. Every fire gets
+          one. Whoever finds the coin has luck for the year, and sits in Hedda's
+          chair for the day. Tibba holds the board out to you.
+        choices:
+          - label: Take a loaf
+            next: plain
+          - label: Take a loaf and listen for your own coin
+            next: second
+            needs_item: "Token: your coin in the luck loaves"
+          - label: Take the loaf you've been watching
+            next: knows
+            needs_item: "Token: knows the coin loaf"
+      plain:
+        text: >-
+          You take a loaf and break it. There's no coin in it, and it's good bread.
+          A shout goes up from the camp. The youngest child of Pymma, who mends
+          clothes for the camp, has bitten the coin. Her brothers carry her across
+          the courtyard to the Wyrm's Head and put her in Hedda's chair. Your loaf
+          is a day's food.
+        rewards:
+          items:
+            - Loaf of bread (1 day's rations)
+        is_end: true
+      second:
+        text: >-
+          You take a loaf and break it. There's no coin in it. A shout goes up from
+          the camp, where Pymma's youngest has bitten Tibba's coin, and her brothers
+          carry her off to Hedda's chair. Then there's a second shout. Eofa the
+          swineherd has found yours. He holds it up, and then he shows it to his
+          pig. Nobody knew there were two. Bram, the lowlanders' alderman, finds out
+          whose it was and gives you three silver. Your loaf is a day's food.
+        rewards:
+          gold: 0.3
+          items:
+            - Loaf of bread (1 day's rations)
+        penalties:
+          items:
+            - "Token: your coin in the luck loaves"
+        is_end: true
+      knows:
+        text: >-
+          You take the loaf you watched go into the oven, and the coin is in it.
+          The camp cheers. The chair is yours for the day. Pymma, who mends clothes
+          for the camp, has a girl of six who is looking at the loaf in her own
+          hands and trying not to cry. You put her in Hedda's chair and keep the
+          coin. It's a lucky silver. Once, you can spend it to roll one d20 again.
+        rewards:
+          items:
+            - Lucky silver
+        penalties:
+          items:
+            - "Token: knows the coin loaf"
+        is_end: true
+
+  midwinter_dance:
+    name: The Midwinter Dance
+    description: The highlanders have cleared the benches in the Wyrm's Head for a dance.
+    available_from: 2026-12-18
+    available_until: 2027-01-06
+    start_node: intro
+    nodes:
+      intro:
+        text: >-
+          The highlanders have cleared the benches in the Wyrm's Head for a dance.
+          Ceola, a lad from the camp, has his whistle, and Halla the brewer is
+          beating time on an empty barrel. The first reel is Strip the Willow. Two
+          lines are forming down the hall, and half the Warders are in them. Brenna has put up a wheel of cheese for the last couple standing.
+        choices:
+          - label: Join the reel
+            next: reel
+          - label: Stand on a bench and call the steps
+            next: call
+          - label: Ask Hedda to dance
+            next: hedda
+          - label: Play with Ceola and Halla
+            next: band
+            players: ["279996223983976448"]
+          - label: Stand by the wall
+            next: wall
+            players: ["539463525572149248"]
+          - label: Write the steps down for Candlekeep
+            next: notes
+            players: ["1327353808107475025"]
+          - label: Show them a Carlinholt dance
+            next: ring
+            players: ["177500483500376064"]
+          - label: Dance over the crossed spears
+            next: spears
+            players: ["1327250870282227733"]
+          - label: Dance it as fast as Ceola can play
+            next: fast
+            players: ["701403634184880129"]
+          - label: Join the reel at your own height
+            next: passed
+            players: ["1522645441081118835"]
+      reel:
+        text: >-
+          Your partner is Hemma, the Warder who works the gate crane. She swings you
+          down the whole line at arm's length, and your feet touch the floor about
+          half the time. The other couples drop out one by one. At the end there
+          are only the two of you, because Hemma won't stop and you can't. Brenna
+          hands over the cheese. Your half is two days' food.
+        rewards:
+          items:
+            - Half a cheese (2 days' rations)
+        is_end: true
+      call:
+        text: >-
+          You call the steps from a bench. You get the third turn the wrong way
+          round, and the two lines meet in the middle of the hall. Tidwald, the
+          youngest Warder, ends up on the floor under three highlanders. It gets the
+          loudest cheer of the night, and they make you call the next two as well. A
+          hat comes round for the caller with three silver in it.
+        rewards:
+          gold: 0.3
+        is_end: true
+      hedda:
+        text: >-
+          Hedda looks at your hand for a moment, then puts down her cup. She dances
+          the reel without a wrong step and without smiling, and the Warders forget
+          their own feet watching her. "It's a long time since I did that," she says
+          afterwards. "Don't tell anyone I enjoyed it." She has your suppers put on the
+          garrison's tally for the week, which saves you five silver.
+        rewards:
+          gold: 0.5
+        is_end: true
+      band:
+        text: >-
+          You play alongside Ceola's whistle and Halla's barrel. By the third reel
+          the three of you have the tune going faster than the dancers can manage,
+          and the lines fall apart laughing. Halla keeps your cup full all night.
+          When the hat for the players comes round, four silver of it are yours.
+        rewards:
+          gold: 0.4
+        is_end: true
+      wall:
+        text: >-
+          You stand by the wall with your cup. A girl of six from the camp comes
+          over, takes your hand and pulls you into the ring for the last dance. It
+          goes sunwise round the hearth, to turn the year, and nobody needs to know
+          any steps. She doesn't let go until it's over. Afterwards her mother,
+          Pymma, who mends clothes for the camp, gives you a scarf she'd made to
+          sell. It's an ordinary scarf, but warm.
+        rewards:
+          items:
+            - Wool scarf
+        is_end: true
+      notes:
+        text: >-
+          You sit out the first reel and write the steps down, with a drawing of the
+          two lines. Then you call the second reel from your notes, and every turn
+          goes the right way. Hedda asks for a copy to pin up in the gatehouse, so
+          that her Warders stop falling over each other, and pays you two silver for
+          it. You keep the first copy for the catalogue.
+        rewards:
+          gold: 0.2
+          items:
+            - Dance steps (written down)
+        is_end: true
+      ring:
+        text: >-
+          You ask Ceola for something slow, and you show them a ring dance from the
+          Carlinholt. It has no partners and no calling. The children get it first
+          and then the highlanders, and by the end the ring goes twice round the
+          hearth. Nobody speaks until it's over. Then Halla puts a cup in your hand,
+          and the hat that comes round has three silver in it for you.
+        rewards:
+          gold: 0.3
+        is_end: true
+      spears:
+        text: >-
+          Geir, a highland spearman, lays two spears crossed on the floor. On the
+          high farms you dance over them before a fight, and if your feet touch
+          neither one you'll come home from it. You dance the whole tune over the
+          spears without touching them, and then you do it again faster. Geir picks
+          them up. "You'll come home a hero then," he says. The highlanders had four
+          silver wagered against you, and they pay up.
+        rewards:
+          gold: 0.4
+        is_end: true
+      fast:
+        text: >-
+          Ceola sees you step into the line and plays faster. You keep up. He plays
+          faster again, and the rest of the line gives up and stands back to clap.
+          You finish the reel on your own, in jumps, and Ceola stops with no breath
+          left. "Nobody's beaten me before," he says. Brenna gives you the whole
+          cheese. It's four days' food.
+        rewards:
+          items:
+            - Round of cheese (4 days' rations)
+        is_end: true
+      passed:
+        text: >-
+          You go into the line. Nobody in it can reach down far enough to link arms
+          with you, so Hemma, the Warder who works the gate crane, picks you up and
+          passes you on. You go down the whole reel from hand to hand without
+          touching the floor, and back up it again. They put you down on a table at
+          the end, next to a full jug of Halla's ale. The jug is yours. It's enough
+          for one evening.
+        rewards:
+          items:
+            - Jug of Halla's ale
+        is_end: true
