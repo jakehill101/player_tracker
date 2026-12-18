@@ -722,7 +722,7 @@ adventures:
           - label: Tell a tale from the desert nomads
             next: story_galdir
             players: ["1327250870282227733"]
-          - label: Tell a tale you read in a ruin
+          - label: Tell them about the fallen cities
             next: story_hoppy
             players: ["701403634184880129"]
           - label: Tell a gnomes' tale
@@ -763,8 +763,8 @@ adventures:
           You tell the one your mother told you. A man lost in the fen at night sees a
           light over the water and follows it, and by morning it has brought him to
           dry ground. He goes home and forgets about it. Years later the light is
-          outside his window. In the fens they say the Lantern Man will lead anyone
-          out, and he keeps count. "Did the man go with it?" Ceola asks. Your mother
+          outside his window. In the fens they say the Lantern Man will lead anyone out, but he keeps
+          count and comes knocking at the end. "Did the man go with it?" Ceola asks. Your mother
           never said.
         choices:
           - label: Wait for the boxes
@@ -782,12 +782,12 @@ adventures:
             next: boxes
       story_vale:
         text: >-
-          You tell them what Candlekeep teaches about the old empire in the desert.
-          Its wizards lifted whole cities into the sky and lived in them for a
-          thousand years. Then magic failed for the length of a breath, and the cities
-          fell. The hall doesn't believe a word of it. Oslac, the Vigil's lorekeeper,
-          is the only one who doesn't laugh. "The writing on the Gate is theirs," he
-          says.
+          You tell them how Midwinter is kept on the Sword Coast. It falls a month
+          later there. The lords feast and renew their alliances for the year, and the
+          common folk call it Deadwinter Day and drink to the people the cold took.
+          The hall likes the second part better, and drinks to it. Hedda puts her cup
+          down. "The clans used to come to Orlyn at Midwinter and swear to the king,"
+          she says. "Nobody has sworn to anybody this year."
         choices:
           - label: Wait for the boxes
             next: boxes
@@ -809,18 +809,18 @@ adventures:
           lead their animals round the stones and won't light a fire between them, in
           case the smoke makes him sneeze. Your father told it to make you laugh. The
           old herders at the fire aren't laughing. "Vanapagan," says Orm the goatherd.
-          "We say he's under the hills."
+          "Here, we say he sleeps under the hills."
         choices:
           - label: Wait for the boxes
             next: boxes
       story_hoppy:
         text: >-
-          You tell them about a wall in a fallen city in the sand, where your family
-          dug when you were small. It was a list of cities, cut deep, with a blessing
-          after each name. Near the bottom one name had been chiselled out, blessing
-          and all, and whoever did it had taken care to leave the rest clean. Your
-          mother copied the whole wall. Nobody she showed it to could say which city
-          was missing.
+          You tell them about the fallen cities in the sand beyond the mountains,
+          where your family dug when you were small. Wizards built them and lifted
+          them into the sky, and they all came down on the same day. You have climbed
+          through streets that lie on their sides, and slept in a tower with its door
+          in the ceiling. The hall doesn't believe half of it. Oslac, the Vigil's
+          lorekeeper, is the only one who doesn't laugh.
         choices:
           - label: Wait for the boxes
             next: boxes
