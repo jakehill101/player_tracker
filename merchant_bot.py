@@ -9,6 +9,7 @@ import os
 from dotenv import load_dotenv
 from storage import PlayerStorage, PlayerLookupError
 from dnd_utils import format_currency, parse_currency_input
+from shop_rules import items_on_sale, pages, parse_shop_date, until_text
 from typing import Optional
 
 # Load environment variables
@@ -82,16 +83,12 @@ async def shop(interaction: discord.Interaction):
         await interaction.response.send_message("Storage not configured!", ephemeral=True)
         return
     
-    items = storage.get_shop_items()
+    items = items_on_sale(storage.get_shop_items())
     
-    embed = discord.Embed(
-        title="🏪 Merchant Shop",
-        description="Welcome to the shop! Use `/buy` to purchase items.",
-        color=discord.Color.gold()
-    )
-    
-    if items:
-        for item in items:
+    embeds = []
+    for page in pages(items) or [[]]:
+        embed = discord.Embed(color=discord.Color.gold())
+        for item in page:
             stock_text = f"({item['stock']} in stock)" if item['stock'] >= 0 else "(Unlimited)"
             if item['stock'] == 0:
                 stock_text = "(OUT OF STOCK)"
@@ -99,15 +96,27 @@ async def shop(interaction: discord.Interaction):
             # Get currency display name
             currency = item.get('currency', 'gp')
             
+            value = item['description']
+            if until_text(item):
+                value = f"{value}\n*{until_text(item)}*".strip()
+            
             embed.add_field(
                 name=f"{item['name']} - {item['price']} {currency} {stock_text}",
-                value=item['description'],
+                value=value,
                 inline=False
             )
-    else:
-        embed.description = "The shop is currently empty!"
+        embeds.append(embed)
     
-    await interaction.response.send_message(embed=embed)
+    embeds[0].title = "🏪 Merchant Shop"
+    embeds[0].description = (
+        "Welcome to the shop! Use `/buy` to purchase items." if items
+        else "The shop is currently empty!"
+    )
+    
+    # One message per embed: Discord's length limit covers all embeds in a message
+    await interaction.response.send_message(embed=embeds[0])
+    for embed in embeds[1:]:
+        await interaction.followup.send(embed=embed)
 
 
 @bot.tree.command(name="buy", description="Buy an item from the shop")
@@ -125,8 +134,8 @@ async def buy(interaction: discord.Interaction, item: str, quantity: int = 1):
         await interaction.response.send_message("Quantity must be at least 1!", ephemeral=True)
         return
     
-    # Get shop items
-    shop_items = storage.get_shop_items()
+    # Get shop items that are on sale today
+    shop_items = items_on_sale(storage.get_shop_items())
     shop_item = None
     
     for si in shop_items:
@@ -201,7 +210,9 @@ async def buy(interaction: discord.Interaction, item: str, quantity: int = 1):
     price="Price in currency",
     currency="Type of currency (cp, sp, ep, gp, pp)",
     description="Item description",
-    stock="Number available (-1 for unlimited)"
+    stock="Number available (-1 for unlimited)",
+    available_from="First day on sale, YYYY-MM-DD (blank: straight away)",
+    available_until="Last day on sale, YYYY-MM-DD (blank: no end)"
 )
 @app_commands.choices(currency=[
     app_commands.Choice(name="Copper (cp)", value="cp"),
@@ -215,7 +226,9 @@ async def add_item(
     price: int,
     currency: str,
     description: str,
-    stock: int = -1
+    stock: int = -1,
+    available_from: str = "",
+    available_until: str = ""
 ):
     """Add an item to the shop."""
     if not storage:
@@ -226,12 +239,25 @@ async def add_item(
         await interaction.response.send_message("Price cannot be negative!", ephemeral=True)
         return
     
-    success = storage.add_shop_item(name, price, currency, description, stock)
+    try:
+        start, end = parse_shop_date(available_from), parse_shop_date(available_until)
+    except ValueError as error:
+        await interaction.response.send_message(f"❌ {error}", ephemeral=True)
+        return
+    if start and end and end < start:
+        await interaction.response.send_message("The last day is before the first day!", ephemeral=True)
+        return
+    
+    success = storage.add_shop_item(
+        name, price, currency, description, stock,
+        start.isoformat() if start else "", end.isoformat() if end else ""
+    )
     
     if success:
         stock_text = f" ({stock} in stock)" if stock >= 0 else " (unlimited stock)"
         await interaction.response.send_message(
-            f"✅ Added **{name}** to the shop for {price} {currency}{stock_text}!"
+            f"✅ Added **{name}** to the shop for {price} {currency}{stock_text}!",
+            ephemeral=bool(start or end)  # don't announce a future item early
         )
     else:
         await interaction.response.send_message(
@@ -330,7 +356,7 @@ async def help_command(interaction: discord.Interaction):
     embed.add_field(
         name="⚙️ GM Commands",
         value=(
-            "`/add_item <name> <price> <description> [stock]` - Add a new item to the shop\n"
+            "`/add_item <name> <price> <description> [stock] [available_from] [available_until]` - Add a new item to the shop\n"
             "`/remove_shop_item <item>` - Remove an item from the shop\n"
             "`/restock <item> <quantity>` - Update item stock quantity\n"
             "`/clear_shop` - Clear all items from the shop"

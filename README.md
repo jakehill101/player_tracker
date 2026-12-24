@@ -108,7 +108,7 @@ NOTIFICATION_CHANNEL_ID=your_notification_channel_id_here  # Optional, for weekl
 
 The bots will automatically create the required worksheets:
 - **Players**: Stores player data (ID, Name, XP, Gold, Inventory)
-- **Shop**: Stores merchant items (Item Name, Price, Description, Stock)
+- **Shop**: Stores merchant items (Item Name, Price, Currency, Description, Stock, From, Until)
 - **Training**: Stores player training progress (NEW)
 - **TrainingOptions**: Available skills and languages (NEW)
 - **Timekeeper**: In-game time tracking (NEW)
@@ -320,13 +320,20 @@ pip install -r requirements.txt
 - `/start_adventure <player> <name>` - Start an adventure for a specific player
 - `/reload_adventures` - Reload adventures from the adventures.yaml file
 
+### Limited-time Shop Items
+
+Fill in the `From` and `Until` columns of the Shop sheet (or `available_from` / `available_until` in `/add_item`)
+to put an item on sale for a while. Write dates like `2027-01-06`. Both days are
+included, in UK time. Outside those dates the item doesn't show in `/shop` and can't be bought. Leave both blank
+to sell it all the time. An item with a date the bot can't read stays hidden, and the reason is printed in the log.
+
 ### Editing Shop Items
 
 You can edit shop items directly in the Google Sheet:
 
 1. Open your Google Sheet
 2. Go to the "Shop" worksheet
-3. Add/edit/remove items with columns: Item Name, Price, Description, Stock
+3. Add/edit/remove items with columns: Item Name, Price, Currency, Description, Stock, From, Until
 4. Stock values: -1 for unlimited, 0 for out of stock, or any positive number for limited quantity
 5. Changes are reflected immediately in both bots
 

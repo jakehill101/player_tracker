@@ -8,6 +8,10 @@ from typing import Dict, List, Optional
 import re
 from datetime import datetime
 
+SHOP_HEADERS = ['Item Name', 'Price', 'Currency', 'Description', 'Stock']
+# Optional dates, in columns F and G. Blank means always on sale.
+SHOP_DATE_HEADERS = ['From', 'Until']
+
 ADVENTURE_LOG_HEADERS = ['Player ID', 'Name', 'Adventure', 'Ending', 'Date', 'Status']
 
 
@@ -192,9 +196,12 @@ class PlayerStorage:
                 self.shop_sheet.append_row(['Mana Potion', '40', 'gp', 'Restores 30 MP', '10'])
                 self.shop_sheet.append_row(['Sword', '100', 'gp', 'A basic sword', '5'])
                 self.shop_sheet.append_row(['Shield', '80', 'gp', 'A basic shield', '5'])
-            elif existing_data[0] != ['Item Name', 'Price', 'Currency', 'Description', 'Stock']:
+                existing_data = [SHOP_HEADERS]
+            elif existing_data[0][:5] != SHOP_HEADERS:
                 # Headers exist but are incorrect, insert them at the top
-                self.shop_sheet.insert_row(['Item Name', 'Price', 'Currency', 'Description', 'Stock'], 1)
+                self.shop_sheet.insert_row(SHOP_HEADERS, 1)
+                existing_data = [SHOP_HEADERS]
+            self._ensure_shop_date_headers(existing_data[0])
         except gspread.exceptions.WorksheetNotFound:
             self.shop_sheet = self.spreadsheet.add_worksheet('Shop', 100, 10)
             self.shop_sheet.append_row(['Item Name', 'Price', 'Currency', 'Description', 'Stock'])
@@ -203,6 +210,21 @@ class PlayerStorage:
             self.shop_sheet.append_row(['Mana Potion', '40', 'gp', 'Restores 30 MP', '10'])
             self.shop_sheet.append_row(['Sword', '100', 'gp', 'A basic sword', '5'])
             self.shop_sheet.append_row(['Shield', '80', 'gp', 'A basic shield', '5'])
+            self._ensure_shop_date_headers(SHOP_HEADERS)
+
+    def _ensure_shop_date_headers(self, header_row):
+        """Add the From and Until headings to an older Shop sheet that lacks them."""
+        try:
+            needed = len(SHOP_HEADERS) + len(SHOP_DATE_HEADERS)
+            if self.shop_sheet.col_count < needed:
+                self.shop_sheet.add_cols(needed - self.shop_sheet.col_count)
+            for column, heading in enumerate(SHOP_DATE_HEADERS, start=len(SHOP_HEADERS) + 1):
+                current = header_row[column - 1].strip() if len(header_row) >= column else ''
+                if not current:
+                    self.shop_sheet.update_cell(1, column, heading)
+        except Exception as e:
+            # The shop still works without dates, so don't stop the bot starting
+            print(f"Couldn't add the shop date columns: {e}")
     
     def _find_player_rows(self, player_id: str) -> List[tuple]:
         """Return (row_number, row_values) for every Players row with this Discord ID.
@@ -400,6 +422,8 @@ class PlayerStorage:
                     'currency': currency,
                     'description': record.get('Description', '').strip(),
                     'stock': stock,
+                    'available_from': str(record.get('From') or '').strip(),
+                    'available_until': str(record.get('Until') or '').strip(),
                     'row': idx
                 })
             return items
@@ -423,13 +447,15 @@ class PlayerStorage:
             print(f"Error updating stock: {e}")
             return False
     
-    def add_shop_item(self, name: str, price: int, currency: str, description: str, stock: int = -1):
-        """Add a new item to the shop."""
+    def add_shop_item(self, name: str, price: int, currency: str, description: str, stock: int = -1,
+                      available_from: str = '', available_until: str = ''):
+        """Add a new item to the shop. Dates are YYYY-MM-DD, blank for always."""
         if not self.shop_sheet:
             return False
             
         try:
-            self.shop_sheet.append_row([name, price, currency, description, stock])
+            self.shop_sheet.append_row([name, price, currency, description, stock,
+                                        available_from, available_until])
             return True
         except Exception as e:
             print(f"Error adding shop item: {e}")
