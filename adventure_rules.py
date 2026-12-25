@@ -14,6 +14,7 @@ In adventures.yaml:
                                      with `penalties: items:` on the ending.
 Dates are UK time.
 """
+import uuid
 from datetime import date, datetime
 
 try:
@@ -88,3 +89,13 @@ def visible_choices(node, user_id, display_name="", inventory=None):
 
 def can_start(adventure, user_id, display_name="", today=None) -> bool:
     return allowed_for(adventure, user_id, display_name) and is_available(adventure, today)
+
+
+def new_view_token() -> str:
+    """A short random token, one per step shown to a player."""
+    return uuid.uuid4().hex[:12]
+
+
+def button_id(view_token: str, idx: int) -> str:
+    """Button id that is unique to one step, so steps can't clobber each other."""
+    return f"adv_{view_token}_{idx}"

@@ -196,11 +196,12 @@ class AdventureView(discord.ui.View):
     """View for adventure choices with buttons."""
     
     def __init__(self, adventure_id: str, node_id: str, user_id: str, inventory=None):
-        super().__init__(timeout=300)  # 5 minute timeout
+        super().__init__(timeout=900)  # 15 minutes to read a step and choose
         self.adventure_id = adventure_id
         self.node_id = node_id
         self.user_id = user_id
         self.processed = False  # Flag to prevent duplicate processing
+        self.view_token = rules.new_view_token()
         
         # Load the node data
         adventure = adventures.get('adventures', {}).get(adventure_id, {})
@@ -214,7 +215,11 @@ class AdventureView(discord.ui.View):
                 label=choice['label'],
                 emoji=choice.get('emoji'),
                 style=discord.ButtonStyle.primary,
-                custom_id=f"choice_{idx}"
+                # The id must be different for every step. Each step puts a new
+                # view on the same message, and when an older view times out
+                # discord.py forgets every button id that view used. With shared
+                # ids like "choice_0" that killed the buttons of a later step.
+                custom_id=rules.button_id(self.view_token, idx)
             )
             button.callback = self.create_callback(choice)
             self.add_item(button)
@@ -293,6 +298,8 @@ class AdventureView(discord.ui.View):
             
             # Update the message to show disabled buttons
             await interaction.edit_original_response(view=self)
+            # This step is finished, so stop its timeout clock
+            self.stop()
             
             next_node = choice.get('next')
             if next_node:
