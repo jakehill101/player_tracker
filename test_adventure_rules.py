@@ -31,6 +31,12 @@ class TestRules(unittest.TestCase):
         self.assertEqual([c["label"] for c in rules.visible_choices(node, "5", inventory=["token: X "])], ["a", "b"])
         self.assertTrue(rules.is_restricted({"needs_item": "Token: x"}))
 
+    def test_button_ids_differ_between_steps(self):
+        a, b = rules.new_view_token(), rules.new_view_token()
+        self.assertNotEqual(a, b)
+        self.assertNotEqual(rules.button_id(a, 0), rules.button_id(b, 0))
+        self.assertLessEqual(len(rules.button_id(a, 24)), 100)
+
     def test_dates(self):
         adv = {"available_from": date(2026, 12, 25), "available_until": "2027-01-06"}
         self.assertFalse(rules.is_available(adv, date(2026, 12, 24)))
