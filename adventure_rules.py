@@ -14,6 +14,7 @@ In adventures.yaml:
                                      with `penalties: items:` on the ending.
 Dates are UK time.
 """
+import re
 import uuid
 from datetime import date, datetime
 
@@ -99,3 +100,44 @@ def new_view_token() -> str:
 def button_id(view_token: str, idx: int) -> str:
     """Button id that is unique to one step, so steps can't clobber each other."""
     return f"adv_{view_token}_{idx}"
+
+
+_NUMBER = re.compile(r"^\s*(\d+)\s*[.):-]?\s*")
+
+
+def _bare(name) -> str:
+    """Lower-case name without a leading number such as '3. '."""
+    return _NUMBER.sub("", str(name)).strip().lower()
+
+
+def find_adventure(all_adventures, wanted):
+    """Find an adventure id from what a player typed.
+
+    Accepts the id, the full name ('3. The Midwinter Cat'), the name without
+    its number ('The Midwinter Cat') or just the number ('3').
+    """
+    wanted = str(wanted or "").strip().lower()
+    if not wanted:
+        return None
+    for adv_id, adv in (all_adventures or {}).items():
+        name = str(adv.get("name", "")).strip().lower()
+        if wanted in (adv_id, name):
+            return adv_id
+    for adv_id, adv in (all_adventures or {}).items():
+        name = str(adv.get("name", ""))
+        number = _NUMBER.match(name)
+        if _bare(wanted) and _bare(wanted) == _bare(name):
+            return adv_id
+        if wanted.rstrip(".").isdigit() and number and number.group(1) == wanted.rstrip("."):
+            return adv_id
+    return None
+
+
+def list_order(all_adventures):
+    """Adventure ids for the list: dated ones first, oldest date first."""
+    def key(item):
+        adv_id, adv = item
+        start = _as_date(adv.get("available_from"))
+        number = _NUMBER.match(str(adv.get("name", "")))
+        return (start is None, start or date.min, int(number.group(1)) if number else 0)
+    return [adv_id for adv_id, _ in sorted((all_adventures or {}).items(), key=key)]

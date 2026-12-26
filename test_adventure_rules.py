@@ -37,6 +37,19 @@ class TestRules(unittest.TestCase):
         self.assertNotEqual(rules.button_id(a, 0), rules.button_id(b, 0))
         self.assertLessEqual(len(rules.button_id(a, 24)), 100)
 
+    def test_find_adventure(self):
+        advs = {"midwinter_cat": {"name": "3. The Midwinter Cat"}, "old_one": {"name": "Rats in the Stores"}}
+        for typed in ("3. The Midwinter Cat", "the midwinter cat", "3", "3.", "midwinter_cat", " 3 The Midwinter Cat "):
+            self.assertEqual(rules.find_adventure(advs, typed), "midwinter_cat", typed)
+        self.assertEqual(rules.find_adventure(advs, "rats in the stores"), "old_one")
+        self.assertIsNone(rules.find_adventure(advs, "4"))
+        self.assertIsNone(rules.find_adventure(advs, ""))
+
+    def test_list_order(self):
+        advs = {"b": {"name": "2. B", "available_from": "2026-12-19"}, "old": {"name": "Old"},
+                "a": {"name": "1. A", "available_from": "2026-12-18"}}
+        self.assertEqual(rules.list_order(advs), ["a", "b", "old"])
+
     def test_dates(self):
         adv = {"available_from": date(2026, 12, 25), "available_until": "2027-01-06"}
         self.assertFalse(rules.is_available(adv, date(2026, 12, 24)))
