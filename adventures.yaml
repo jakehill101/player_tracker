@@ -157,7 +157,7 @@ adventures:
   #   Chris L 1522645441081118835 (Perry)
 
   luck_loaf:
-    name: The Luck Loaf
+    name: 6. The Luck Loaf
     description: Bram wants a Midwinter loaf for every fire in the camp, and one of them gets a silver coin baked into it.
     available_from: 2026-12-23
     available_until: 2027-01-06
@@ -251,7 +251,7 @@ adventures:
         is_end: true
 
   midwinter_cat:
-    name: The Midwinter Cat
+    name: 3. The Midwinter Cat
     description: Something has left big tracks round Eofa's lean-to two nights running. He wants someone to sit up with him and his pig.
     available_from: 2026-12-20
     available_until: 2027-01-06
@@ -322,7 +322,7 @@ adventures:
         is_end: true
 
   old_stag:
-    name: The Old Stag
+    name: 7. The Old Stag
     description: Wassa is taking a stag's skull round the fort on Midwinter's eve, and Brenna has barred the door of the Wyrm's Head.
     available_from: 2026-12-24
     available_until: 2027-01-06
@@ -404,7 +404,7 @@ adventures:
         is_end: true
 
   midwinter_light:
-    name: The Midwinter Light
+    name: 4. The Midwinter Light
     description: Hunna has made a candle that has to burn on the wall all night. He'll pay someone to watch it.
     available_from: 2026-12-21
     available_until: 2027-01-06
@@ -488,7 +488,7 @@ adventures:
         is_end: true
 
   holly_for_the_door:
-    name: Holly for the Door
+    name: 5. Holly for the Door
     description: Orm wants holly over the door for Midwinter, but he won't cut it himself.
     available_from: 2026-12-22
     available_until: 2027-01-06
@@ -555,7 +555,7 @@ adventures:
         is_end: true
 
   snow_fight:
-    name: Snow in the Courtyard
+    name: 2. Snow in the Courtyard
     description: The camp children have started a snow fight with the Warders.
     available_from: 2026-12-19
     available_until: 2027-01-06
@@ -644,7 +644,7 @@ adventures:
         is_end: true
 
   midwinter_day:
-    name: Midwinter Day
+    name: 9. Midwinter Day
     description: Midwinter at Fellgard. The feast, the stories and the boxes.
     available_from: 2026-12-25
     available_until: 2027-01-06
@@ -966,7 +966,7 @@ adventures:
         is_end: true
 
   luck_loaves_day:
-    name: The Coin in the Loaf
+    name: 8. The Coin in the Loaf
     description: Midwinter morning. The luck loaves come out from under their cloth.
     available_from: 2026-12-25
     available_until: 2027-01-06
@@ -1030,7 +1030,7 @@ adventures:
         is_end: true
 
   midwinter_dance:
-    name: The Midwinter Dance
+    name: 1. The Midwinter Dance
     description: The highlanders have cleared the benches in the Wyrm's Head for a dance.
     available_from: 2026-12-18
     available_until: 2027-01-06

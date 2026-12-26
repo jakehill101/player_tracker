@@ -498,11 +498,8 @@ async def adventure(interaction: discord.Interaction, adventure_name: str):
         return
     
     # Find matching adventure (case insensitive)
-    adventure_id = None
-    for adv_id, adv_data in adventures.get('adventures', {}).items():
-        if adv_data['name'].lower() == adventure_name.lower() or adv_id == adventure_name.lower():
-            adventure_id = adv_id
-            break
+    # Players can type the name with or without its number, or just the number
+    adventure_id = rules.find_adventure(adventures.get('adventures', {}), adventure_name)
     
     if not adventure_id:
         await interaction.response.send_message(
@@ -553,7 +550,7 @@ async def adventure_list_command(interaction: discord.Interaction):
     """List all available adventures."""
     embed = discord.Embed(
         title="🎭 Available Adventures",
-        description="Use `/adventure <name>` to start an adventure!",
+        description="Use `/adventure <name or number>` to start an adventure!",
         color=discord.Color.blue()
     )
     
@@ -561,7 +558,8 @@ async def adventure_list_command(interaction: discord.Interaction):
     if not available_adventures:
         embed.description = "No adventures available. Ask your GM to add some!"
     else:
-        for adv_id, adv_data in available_adventures.items():
+        for adv_id in rules.list_order(available_adventures):
+            adv_data = available_adventures[adv_id]
             # The list is public, so leave out per-player and out-of-date adventures
             if rules.is_restricted(adv_data) or not rules.is_available(adv_data):
                 continue
@@ -594,11 +592,8 @@ async def start_adventure(interaction: discord.Interaction, player: discord.Memb
         return
     
     # Find matching adventure
-    adventure_id = None
-    for adv_id, adv_data in adventures.get('adventures', {}).items():
-        if adv_data['name'].lower() == adventure_name.lower() or adv_id == adventure_name.lower():
-            adventure_id = adv_id
-            break
+    # Players can type the name with or without its number, or just the number
+    adventure_id = rules.find_adventure(adventures.get('adventures', {}), adventure_name)
     
     if not adventure_id:
         await interaction.response.send_message(
