@@ -1383,7 +1383,7 @@ adventures:
             next: green
           - label: Dig out the fallen timber under the snow
             next: fallen
-          - label: Ask the trees which one is finished
+          - label: Ask the woodpecker which tree is finished
             next: druid
             players: ["1522645441081118835"]
       dead:
@@ -1412,10 +1412,10 @@ adventures:
             next: slope
       druid:
         text: >-
-          You put your hand on one trunk after another. Most of them are asleep.
-          One has been dead two winters and is still standing, and a woodpecker
-          has been all over it. You fell that one. It's dry to the middle. You load
-          the sledge, and leave the stump tall for the woodpecker.
+          There's a woodpecker working on a pine near the edge of the trees. It
+          tells you that tree has been dead two winters, and that it's dry all the
+          way to the middle. You fell that one. You load the sledge, and you leave
+          the stump tall for the woodpecker.
         choices:
           - label: Take the load up the slope
             next: slope
