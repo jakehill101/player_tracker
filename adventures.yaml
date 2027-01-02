@@ -1181,342 +1181,295 @@ adventures:
 
   # ---- January set (2027) ----
 
-  holly_comes_down:
-    name: 10. The Holly Comes Down
-    description: Orm's Midwinter holly should have come down on Twelfth Night, and it's still over the door.
+  snow_on_the_roofs:
+    name: 10. Snow on the Roofs
+    description: It snowed all night, and there's more digging than there are shovels.
     available_from: 2027-01-08
     available_until: 2027-02-14
     start_node: intro
     nodes:
       intro:
         text: >-
-          Orm the goatherd hung holly over the highlanders' door at Midwinter. It
-          should have come down on Twelfth Night, and it's still up, brown and
-          dropping leaves. Every morning since, the highlanders have found their
-          boots packed with snow. Last night every cup in the shelter was turned
-          upside down. "He's come in with it," Orm says. "I'm not touching it." He
-          holds the ladder for you.
+          It snowed all night. By morning the wall walk is knee deep and the gate
+          is frozen shut. The roofs of the lean-tos in the camp are sagging. Hedda
+          wants the gate and the wall cleared. Tibba, the camp's midwife, wants the
+          snow off the camp roofs before one comes down on somebody. Brenna wants a
+          path dug to the stores. There are two shovels in the fort, and you've got
+          one of them.
         choices:
-          - label: Take it down and carry it back to the tree
-            next: back
-          - label: Take it down and burn it
-            next: burn
-          - label: Leave it up and put out a bowl of milk
-            next: milk
-          - label: Ask the robin on the roof
-            next: robin
-            players: ["1522645441081118835"]
-          - label: Jump up to the roof beam and look
-            next: beam
+          - label: Clear the gate and the wall for Hedda
+            next: gate
+          - label: Clear the camp roofs for Tibba
+            next: roofs
+          - label: Dig the path to the stores for Brenna
+            next: path
+          - label: Start on the roofs at midnight, while it's still falling
+            next: night
+            players: ["177500483500376064"]
+          - label: Thaw the gate hinges with fire bolt
+            next: hinges
+            players: ["1327353808107475025"]
+          - label: Dig the gate out the way you'd dig out a buried door
+            next: trench
             players: ["701403634184880129"]
-      back:
+      gate:
         text: >-
-          You take the holly down and carry it to the old tree below the north wall.
-          When you lay it at the roots, something the size of your hand drops out of
-          the bundle and runs up the trunk. The boots are dry the next morning, and
-          Orm pays you two silver. There are two red berries on your blanket when
-          you wake. They're goodberries. Each one heals 1 hit point and feeds you
-          for a day, and they don't spoil.
+          You dig out the gate and chip the ice off the hinges, then clear the wall
+          walk from one end to the other. It takes until noon. While you're up
+          there, the roof of the lean-to where Eofa the swineherd sleeps comes down.
+          Nobody is under it. The pig walks out of the wreck on its own. Hedda pays
+          you four silver, and the morning patrol goes out on time.
         rewards:
-          gold: 0.2
-          items:
-            - Goodberries (2)
+          gold: 0.4
         is_end: true
-      burn:
+      roofs:
         text: >-
-          You take the holly down and burn it on the camp fire. It spits, and the
-          smoke blows into the highlanders' shelter and hangs there all night. In
-          the morning a small twig thing is sitting on the woodpile, black with
-          soot, watching you. It follows you round the fort for three days, and
-          then it goes off down the slope on its own. Orm pays you two silver, and
-          Halla the brewer gives you one more to keep away from her shelter until
-          it's gone.
+          You go from one lean-to to the next with the shovel and a long pole, and
+          every roof in the camp is clear by noon. The gate stays frozen until the
+          Warders get to it themselves, and the morning patrol doesn't go out. Hedda
+          says nothing to you about it. Tibba gives you a roll of clean linen from
+          her bag. It works once as a healer's kit, to stop someone bleeding to
+          death.
+        rewards:
+          items:
+            - Tibba's bandage (1 use of a healer's kit)
+        is_end: true
+      path:
+        text: >-
+          You dig a path from the Wyrm's Head to the stores, and then another from
+          the stores to the woodpile, because Brenna is standing there. She pays
+          you three silver and a day's rations from the shelf. While you're
+          digging, the Warders clear their own gate, and the people in the camp
+          knock the snow off their own roofs with poles.
         rewards:
           gold: 0.3
-        is_end: true
-      milk:
-        text: >-
-          You leave the holly where it is and put a bowl of milk under it. The boots
-          are dry the next morning, and the bowl is empty. They're dry every morning
-          that the bowl is filled. Asa, the oldest of the highland women, says it's
-          Twelfth Night or Candlemas with holly, and nothing in between, so he's
-          staying until Candlemas now. Halla the brewer is the one who has to fill
-          the bowl. Orm pays you one silver.
-        rewards:
-          gold: 0.1
-        is_end: true
-      robin:
-        text: >-
-          There's a robin on the roof of the shelter. It tells you the twig thing
-          from the holly tree is in the rafters, and that it's cold and wants to go
-          home, but it won't leave its holly. You hold your hood open under the
-          branch and it climbs in. You carry it and the holly down to the old tree
-          together. Orm pays you two silver. In the morning there are four red
-          berries in your hood. They're goodberries. Each one heals 1 hit point and
-          feeds you for a day, and they don't spoil.
-        rewards:
-          gold: 0.2
           items:
-            - Goodberries (4)
+            - Rations (1 day)
         is_end: true
-      beam:
+      night:
         text: >-
-          You jump from the floor to the roof beam. A small thing made of twigs is
-          lying along it behind the holly, with frost on its leaves. It opens one
-          eye and doesn't move. You put it inside your coat, take the holly down,
-          and carry them both to the old tree below the north wall. It climbs out at
-          the roots and goes up the trunk. Orm pays you two silver. In the morning
-          there are three red berries in your coat pocket. They're goodberries. Each
-          one heals 1 hit point and feeds you for a day, and they don't spoil.
+          You don't sleep, so you're awake when the snow starts. You take a pole
+          round the camp at midnight and again before dawn, and knock the roofs
+          clear while everyone is asleep under them. In the morning every lean-to
+          is standing, and nobody in the camp knows why. Tibba, the camp's midwife,
+          looks at the pole by your door and doesn't say anything. There's a loaf on
+          your doorstep the next day. It's a day's food.
         rewards:
-          gold: 0.2
           items:
-            - Goodberries (3)
+            - Loaf of bread (1 day's rations)
+        is_end: true
+      hinges:
+        text: >-
+          You tell the Warders to stand back, and say the words at the top hinge,
+          and then at the bottom one. The ice comes off the gate in two sheets. So
+          does some of the tar, and there's a black mark on the timber at each
+          hinge. "She's open," you tell Hedda. Hedda looks at the marks and pays
+          you four silver. The morning patrol goes out early.
+        rewards:
+          gold: 0.4
+        is_end: true
+      trench:
+        text: >-
+          Your family dug out buried doors for a living. You cut a trench along
+          the foot of the gate, not a hole in front of it, and pile the snow where
+          it won't slide back. The gate swings free in half the time the Warders
+          expected. Hedda watches you do it. She pays you four silver, and one more
+          to show Tidwald, the youngest Warder, how it's done.
+        rewards:
+          gold: 0.5
         is_end: true
 
-  the_hood:
-    name: 11. The Hood
-    description: The lowlanders are playing the Hood in the courtyard, and there's a barrel of ale for the side that wins.
+  ice_on_the_river:
+    name: 11. Ice on the River
+    description: The water butts have frozen solid, so the camp's water has to come up from the river.
     available_from: 2027-01-15
     available_until: 2027-02-14
     start_node: intro
     nodes:
       intro:
         text: >-
-          The lowlanders play the Hood in the week after Twelfth Night. Bassa the
-          cooper has sewn a length of rope into a leather roll as thick as your arm.
-          Three sides try to get it to their own fire. The Warders want it at the
-          gatehouse, the lowlanders at the camp and the highlanders at their
-          shelter. You can't throw it and you can't run with it. You can only push.
-          Brenna has put up a barrel of ale for the fire that gets it. Bassa holds
-          the Hood up in the middle of the courtyard.
+          The water butts have frozen solid. You go down to the river with Mucel,
+          the big man who carries water for the camp, to cut a hole in the ice by
+          the bank. Some of the camp boys have followed you down and are sliding
+          further out. You hear the ice go. One of the boys is in the water up to
+          his chest, ten paces out, holding on to the edge of the hole.
         choices:
-          - label: Play for the Warders
-            next: warders
-          - label: Play for the lowlanders
-            next: lowlanders
-          - label: Play for the highlanders
-            next: highlanders
-      warders:
-        text: >-
-          You lock arms with Hemma, the Warder who works the gate crane, and
-          Tidwald, the youngest Warder. Hedda isn't playing. She's on the gatehouse
-          steps with her arms folded, telling her side where to push.
-        choices:
-          - label: Get into the sway
-            next: sway
-      lowlanders:
-        text: >-
-          Mucel, the big man who carries water for the camp, is at the front, and
-          you get in behind him. "I don't fight," he says. "This isn't fighting."
-          Some of the camp boys are in there too, under everyone's feet.
-        choices:
-          - label: Get into the sway
-            next: sway
-      highlanders:
-        text: >-
-          You're between Geir, a highland spearman, and Halla the brewer, who has
-          her sleeves rolled up. "The lowlanders made this game up," she says. "So
-          we'll win it."
-        choices:
-          - label: Get into the sway
-            next: sway
-      sway:
-        text: >-
-          Sixty people close over the Hood. For a long time nothing moves except the
-          steam coming off them. Then the whole sway turns slowly round, and the
-          Hood comes out of the crush at knee height and into your hands.
-        choices:
-          - label: Hold on to it and push
-            next: push
-          - label: Pass it back into your own side
-            next: pass
-          - label: Go down on top of it
-            next: down
-          - label: Tuck it under your arm and walk
-            next: walk
-            players: ["1327250870282227733"]
-          - label: Jump out over their heads
-            next: jump
-            players: ["701403634184880129"]
-          - label: Go out through the bottom
-            next: under
+          - label: Lie flat and crawl out to him
+            next: crawl
+          - label: Run out to him
+            next: run
+          - label: Tell Mucel to hold your ankles, and reach
+            next: chain
+          - label: Throw him the bucket rope
+            next: rope
+            players: ["279996223983976448"]
+          - label: Tell him what to do
+            next: talk
             players: ["539463525572149248"]
-      push:
+      crawl:
         text: >-
-          You wrap both arms round the Hood and push. Your side closes round you,
-          and the sway moves a yard, and then another. It takes until dark. You
-          reach your own fire with the Hood under your chin and no feeling in your
-          hands. Brenna's barrel goes to your side. Bassa says whoever carries it
-          home gets the purse, and gives you four silver.
+          You lie flat and crawl out on your belly. The ice creaks under you and
+          holds. You get him by the collar and slide backwards with him to the
+          bank. Mucel carries the boy up to the fort. His mother is Pymma, who mends
+          clothes for the camp. She looks at the state of your coat, and it comes
+          back to you two days later with every seam redone and a wool lining in
+          it.
         rewards:
-          gold: 0.4
+          items:
+            - Lined coat (warm, no other use)
         is_end: true
-      pass:
+      run:
         text: >-
-          You feed the Hood back between your legs to whoever is behind you. It
-          goes from hand to hand where nobody can see it. The other two sides are
-          still heaving at the place where you were standing when a shout goes up
-          from your fire. Nobody knows who carried it the last yard, so Bassa
-          shares the purse out. Your part is two silver, and you get the first cup
-          from the barrel.
-        rewards:
-          gold: 0.2
-        is_end: true
-      down:
-        text: >-
-          You drop on top of the Hood and hold still. Twenty people land on you. The
-          sway can't move with you under it, and nobody can get the Hood out. At
-          dark Bassa calls it for nobody, and Brenna's barrel is shared three ways.
-          Tibba, the camp's midwife, looks at your ribs. "Cracked," she says. "Worth
-          it?" All three sides buy you a drink, which saves you three silver.
+          You run out to him, and the ice goes under you three paces short. The
+          water is up to your neck. You push the boy out onto the ice and Mucel
+          pulls him in by the arm, and then he comes back for you. You don't stop
+          shaking until night. Tibba, the camp's midwife, keeps you by her fire and
+          says she has two patients and only one of them is twelve. The camp gets
+          three silver together for you.
         rewards:
           gold: 0.3
         is_end: true
-      walk:
+      chain:
         text: >-
-          You tuck the Hood under one arm and walk. Nobody said anything about
-          walking. There are nine people hanging off you by the time you reach your
-          fire, and you put the Hood down beside it. Bassa says it's the shortest
-          Hood anyone has played, and he isn't sure it counts. Hedda says it counts.
-          The purse is five silver, and it's yours.
-        rewards:
-          gold: 0.5
-        is_end: true
-      jump:
-        text: >-
-          You jump straight up out of the sway with the Hood in your arms and come
-          down outside it. Then you walk to your fire, because you can't run with
-          it. The sway is still pushing at the place where you were. Bassa looks in
-          his head for a rule against jumping and doesn't find one. He gives you
-          the purse, which is four silver, and says there'll be a rule next year.
+          Mucel lies down on the bank and takes hold of your ankles, and you go out
+          flat as far as he can reach. It's just far enough. The boy gets both
+          hands on your wrists and Mucel pulls the two of you in together. "I can
+          carry," Mucel says. He carries the boy up to the fort under one arm and
+          both buckets in the other hand. The camp gets four silver together, and
+          Mucel won't take his half.
         rewards:
           gold: 0.4
         is_end: true
-      under:
+      rope:
         text: >-
-          You go down between the legs with the Hood inside your coat and come out
-          at the back of the sway. Nobody sees you leave. You walk to your fire and
-          sit down on the Hood. It's a good while before anyone in the sway notices
-          there's nothing in the middle. Bassa gives you the purse, which is four
-          silver. Totta, the old Warder with the stick, had money on you and gives
-          you one more.
+          You've done this before. You take the rope off the bucket, tie a loop in
+          the end, and throw it so that it lands across the boy's arms. He gets it
+          over his head and you and Mucel haul him in across the ice. He's on the
+          bank before he has time to get properly cold. The camp gets four silver
+          together for you. Mucel asks you to show him the knot.
         rewards:
-          gold: 0.5
+          gold: 0.4
+        is_end: true
+      talk:
+        text: >-
+          You know what that water does. You tell him not to climb, and to get his
+          arms flat on the ice and kick as if he's swimming. He does what you say,
+          and he comes up onto the ice on his stomach. You tell him to roll and not
+          to stand, and he rolls all the way to the bank. Nobody else has to go out
+          there. His mother is Pymma, who mends clothes for the camp. She gives you
+          three silver she can't spare, and you can't make her take it back.
+        rewards:
+          gold: 0.3
         is_end: true
 
-  burning_boat:
-    name: 12. The Burning Boat
-    description: The highlanders burn a boat at the end of the first month, to send the old year off.
+  wood_for_the_fires:
+    name: 12. Wood for the Fires
+    description: The woodpile is down to a week, and Brenna is paying for every sledge load.
     available_from: 2027-01-22
     available_until: 2027-02-14
     start_node: intro
     nodes:
       intro:
         text: >-
-          At the end of the first month the highlanders burn a boat to send the old
-          year off. Geir, a highland spearman, has built one as long as a man out of
-          broken barrel staves. Before it burns, everyone puts in something from
-          the old year that they don't want following them into the new one. Asa,
-          the oldest of the highland women, is holding the boat steady. "What are
-          you sending off?" she asks.
+          The woodpile is down to a week. Brenna is paying for every sledge load
+          brought up from the pines below the north wall. You go down with Mucel,
+          the big man who carries water for the camp, and a sledge. Bassa the cooper
+          comes as far as the first trees to tell you what to look for, and then
+          goes back to his fire. There are three kinds of wood here.
         choices:
-          - label: Something you did and wish you hadn't
-            next: regret
-          - label: Something that belonged to someone who died
-            next: keepsake
-          - label: Nothing
-            next: nothing
-          - label: Speak for the scouts who didn't come back
-            next: scouts
-            players: ["701403634184880129"]
-      regret:
+          - label: Fell a standing dead pine
+            next: dead
+          - label: Fell a green pine, because it's nearest
+            next: green
+          - label: Dig out the fallen timber under the snow
+            next: fallen
+          - label: Ask the trees which one is finished
+            next: druid
+            players: ["1522645441081118835"]
+      dead:
         text: >-
-          You say it into your closed fist, and then you open your hand inside the
-          boat. Asa doesn't ask what it was. "Most of it's that," she says.
+          You pick a pine with no needles and the bark coming off. It's hard to
+          cut, and it rings when the axe hits it. Bassa said that was the sound to
+          listen for. You load the sledge with dry wood that will burn tonight.
         choices:
-          - label: Follow the boat to the cliff
-            next: cliff
-      keepsake:
+          - label: Take the load up the slope
+            next: slope
+      green:
         text: >-
-          You lay it in the bow. Asa looks at it, and then at you. "Then they go
-          with the fire and not with the cold," she says. "That's better."
+          You fell the nearest tree. It's easy to cut and very heavy, and the sap
+          is sticky on your hands. It will smoke for a month before it burns
+          properly. You load the sledge anyway.
         choices:
-          - label: Follow the boat to the cliff
-            next: cliff
-      nothing:
+          - label: Take the load up the slope
+            next: slope
+      fallen:
         text: >-
-          "Then you've had a better year than the rest of us," Asa says. She gives
-          you a torch to carry. "Somebody has to."
+          You dig down through the snow to the trunks that came down in the autumn.
+          The top ones are soaked. The ones underneath are dry enough, and they
+          don't need felling, only cutting to length. You load the sledge.
         choices:
-          - label: Follow the boat to the cliff
-            next: cliff
-      scouts:
+          - label: Take the load up the slope
+            next: slope
+      druid:
         text: >-
-          You say Kelemvor's words over the boat for the three Warders who died in
-          the cave. Tova, the scout who came home, comes and puts her hand on the
-          bow while you say them. She keeps it there after you've finished.
+          You put your hand on one trunk after another. Most of them are asleep.
+          One has been dead two winters and is still standing, and a woodpecker
+          has been all over it. You fell that one. It's dry to the middle. You load
+          the sledge, and leave the stump tall for the woodpecker.
         choices:
-          - label: Follow the boat to the cliff
-            next: cliff
-      cliff:
+          - label: Take the load up the slope
+            next: slope
+      slope:
         text: >-
-          Four men carry the boat out of the gate by torchlight and set it down on
-          the edge of the cliff above the Wyrmway. The wind is getting up. The
-          torches go out one after another until there's one left, and it's yours.
-          Geir looks round at you.
+          The sledge goes well until the steep part under the wall. There it stops,
+          and the two of you can't move it. Hemma, the Warder who works the gate
+          crane, is looking down at you from the gate tower.
         choices:
-          - label: Shield the torch and carry it to the boat
-            next: torch
-          - label: Throw the torch
-            next: throw
-          - label: Tell them to push it over unlit
-            next: unlit
-          - label: Let the torch go out, and cast fire bolt
-            next: bolt
-            players: ["1327353808107475025"]
-      torch:
+          - label: Unload half and make two trips
+            next: halves
+          - label: Shout up to Hemma for the crane
+            next: crane
+          - label: Get behind it and push
+            next: shove
+          - label: Pick up the front of the sledge and walk
+            next: lift
+            players: ["1327250870282227733"]
+      halves:
         text: >-
-          You put your back to the wind and walk the torch to the boat inside your
-          cloak. The staves catch. Geir and the others push it over the edge, and it
-          burns all the way down into the Wyrmway. The highlanders cheer until it
-          goes out. Geir pulls a black nail out of the ashes on the lip of the cliff
-          and gives it to you. It's a keepsake, and it has no other use. The
-          highlanders get three silver together for the torch-bearer.
+          You take half the load off and drag the rest up, and then come back for
+          the other half. It's dark before the second half is stacked. Brenna
+          counts it as one load and pays you three silver. Mucel doesn't mind.
+          "Two small ones is one big one," he says.
         rewards:
           gold: 0.3
-          items:
-            - Boat nail
         is_end: true
-      throw:
+      crane:
         text: >-
-          You throw the torch from where you stand. The wind takes it. It goes over
-          the boat, over the edge and down into the Wyrmway, and a long way below it
-          lands in something dry that burns for an hour. The boat is still on the
-          cliff. Geir lights it in the end with a tinderbox and his own cloak for a
-          windbreak. Nobody gets up a purse for you. Halla the brewer stands you
-          your supper anyway, which saves you a silver, and says the bottom of the
-          Wyrmway could do with a new year as well.
+          Hemma lets the hook down. You tie the sledge on, and she winds it up the
+          steep part while you and Mucel walk beside it. You're back down for a
+          second load before noon, and a third after it. Brenna pays you three
+          silver a load, and you give three to Hemma, which leaves you six. Hemma
+          says the crane hasn't lifted anything worth lifting since the autumn.
         rewards:
-          gold: 0.1
+          gold: 0.6
         is_end: true
-      unlit:
+      shove:
         text: >-
-          They push the boat over unlit. It goes down into the dark, and you hear it
-          break on the rocks. Nobody cheers. "Then the old year's coming with us,"
-          Asa says. She thinks about it. "It was a poor year, but we know it." Geir
-          gives you one silver for carrying the torch, and tells you to keep your
-          hands in your cloak next time.
+          You and Mucel get behind the sledge and push. It moves a yard, and then
+          it comes back down over your foot and tips the load out into the snow.
+          You pick the wood up again and carry it to the top in armfuls. Brenna
+          pays you three silver. Tibba, the camp's midwife, straps your foot and
+          tells you to stay off it, and you don't.
         rewards:
-          gold: 0.1
+          gold: 0.3
         is_end: true
-      bolt:
+      lift:
         text: >-
-          You let the torch go out. Geir swears. You tell them to push, and as the
-          boat tips over the edge you say the words. The bolt hits it in the air and
-          it goes down into the Wyrmway burning from end to end. "She went up like
-          a torch," you tell Geir. The highlanders have never seen a boat lit on the
-          way down, and they get five silver together for you.
+          You take the front of the sledge off the ground and walk up the steep
+          part with it, and Mucel keeps the back from swinging. Hemma comes down
+          from the gate tower to look at the sledge, and then at you. You bring up
+          four loads before dark. Brenna pays you three silver a load. She counts
+          it out twice.
         rewards:
-          gold: 0.5
+          gold: 1.2
         is_end: true
