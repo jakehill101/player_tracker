@@ -1178,3 +1178,345 @@ adventures:
           items:
             - Jug of Halla's ale
         is_end: true
+
+  # ---- January set (2027) ----
+
+  holly_comes_down:
+    name: 10. The Holly Comes Down
+    description: Orm's Midwinter holly should have come down on Twelfth Night, and it's still over the door.
+    available_from: 2027-01-08
+    available_until: 2027-02-14
+    start_node: intro
+    nodes:
+      intro:
+        text: >-
+          Orm the goatherd hung holly over the highlanders' door at Midwinter. It
+          should have come down on Twelfth Night, and it's still up, brown and
+          dropping leaves. Every morning since, the highlanders have found their
+          boots packed with snow. Last night every cup in the shelter was turned
+          upside down. "He's come in with it," Orm says. "I'm not touching it." He
+          holds the ladder for you.
+        choices:
+          - label: Take it down and carry it back to the tree
+            next: back
+          - label: Take it down and burn it
+            next: burn
+          - label: Leave it up and put out a bowl of milk
+            next: milk
+          - label: Ask the robin on the roof
+            next: robin
+            players: ["1522645441081118835"]
+          - label: Jump up to the roof beam and look
+            next: beam
+            players: ["701403634184880129"]
+      back:
+        text: >-
+          You take the holly down and carry it to the old tree below the north wall.
+          When you lay it at the roots, something the size of your hand drops out of
+          the bundle and runs up the trunk. The boots are dry the next morning, and
+          Orm pays you two silver. There are two red berries on your blanket when
+          you wake. They're goodberries. Each one heals 1 hit point and feeds you
+          for a day, and they don't spoil.
+        rewards:
+          gold: 0.2
+          items:
+            - Goodberries (2)
+        is_end: true
+      burn:
+        text: >-
+          You take the holly down and burn it on the camp fire. It spits, and the
+          smoke blows into the highlanders' shelter and hangs there all night. In
+          the morning a small twig thing is sitting on the woodpile, black with
+          soot, watching you. It follows you round the fort for three days, and
+          then it goes off down the slope on its own. Orm pays you two silver, and
+          Halla the brewer gives you one more to keep away from her shelter until
+          it's gone.
+        rewards:
+          gold: 0.3
+        is_end: true
+      milk:
+        text: >-
+          You leave the holly where it is and put a bowl of milk under it. The boots
+          are dry the next morning, and the bowl is empty. They're dry every morning
+          that the bowl is filled. Asa, the oldest of the highland women, says it's
+          Twelfth Night or Candlemas with holly, and nothing in between, so he's
+          staying until Candlemas now. Halla the brewer is the one who has to fill
+          the bowl. Orm pays you one silver.
+        rewards:
+          gold: 0.1
+        is_end: true
+      robin:
+        text: >-
+          There's a robin on the roof of the shelter. It tells you the twig thing
+          from the holly tree is in the rafters, and that it's cold and wants to go
+          home, but it won't leave its holly. You hold your hood open under the
+          branch and it climbs in. You carry it and the holly down to the old tree
+          together. Orm pays you two silver. In the morning there are four red
+          berries in your hood. They're goodberries. Each one heals 1 hit point and
+          feeds you for a day, and they don't spoil.
+        rewards:
+          gold: 0.2
+          items:
+            - Goodberries (4)
+        is_end: true
+      beam:
+        text: >-
+          You jump from the floor to the roof beam. A small thing made of twigs is
+          lying along it behind the holly, with frost on its leaves. It opens one
+          eye and doesn't move. You put it inside your coat, take the holly down,
+          and carry them both to the old tree below the north wall. It climbs out at
+          the roots and goes up the trunk. Orm pays you two silver. In the morning
+          there are three red berries in your coat pocket. They're goodberries. Each
+          one heals 1 hit point and feeds you for a day, and they don't spoil.
+        rewards:
+          gold: 0.2
+          items:
+            - Goodberries (3)
+        is_end: true
+
+  the_hood:
+    name: 11. The Hood
+    description: The lowlanders are playing the Hood in the courtyard, and there's a barrel of ale for the side that wins.
+    available_from: 2027-01-15
+    available_until: 2027-02-14
+    start_node: intro
+    nodes:
+      intro:
+        text: >-
+          The lowlanders play the Hood in the week after Twelfth Night. Bassa the
+          cooper has sewn a length of rope into a leather roll as thick as your arm.
+          Three sides try to get it to their own fire. The Warders want it at the
+          gatehouse, the lowlanders at the camp and the highlanders at their
+          shelter. You can't throw it and you can't run with it. You can only push.
+          Brenna has put up a barrel of ale for the fire that gets it. Bassa holds
+          the Hood up in the middle of the courtyard.
+        choices:
+          - label: Play for the Warders
+            next: warders
+          - label: Play for the lowlanders
+            next: lowlanders
+          - label: Play for the highlanders
+            next: highlanders
+      warders:
+        text: >-
+          You lock arms with Hemma, the Warder who works the gate crane, and
+          Tidwald, the youngest Warder. Hedda isn't playing. She's on the gatehouse
+          steps with her arms folded, telling her side where to push.
+        choices:
+          - label: Get into the sway
+            next: sway
+      lowlanders:
+        text: >-
+          Mucel, the big man who carries water for the camp, is at the front, and
+          you get in behind him. "I don't fight," he says. "This isn't fighting."
+          Some of the camp boys are in there too, under everyone's feet.
+        choices:
+          - label: Get into the sway
+            next: sway
+      highlanders:
+        text: >-
+          You're between Geir, a highland spearman, and Halla the brewer, who has
+          her sleeves rolled up. "The lowlanders made this game up," she says. "So
+          we'll win it."
+        choices:
+          - label: Get into the sway
+            next: sway
+      sway:
+        text: >-
+          Sixty people close over the Hood. For a long time nothing moves except the
+          steam coming off them. Then the whole sway turns slowly round, and the
+          Hood comes out of the crush at knee height and into your hands.
+        choices:
+          - label: Hold on to it and push
+            next: push
+          - label: Pass it back into your own side
+            next: pass
+          - label: Go down on top of it
+            next: down
+          - label: Tuck it under your arm and walk
+            next: walk
+            players: ["1327250870282227733"]
+          - label: Jump out over their heads
+            next: jump
+            players: ["701403634184880129"]
+          - label: Go out through the bottom
+            next: under
+            players: ["539463525572149248"]
+      push:
+        text: >-
+          You wrap both arms round the Hood and push. Your side closes round you,
+          and the sway moves a yard, and then another. It takes until dark. You
+          reach your own fire with the Hood under your chin and no feeling in your
+          hands. Brenna's barrel goes to your side. Bassa says whoever carries it
+          home gets the purse, and gives you four silver.
+        rewards:
+          gold: 0.4
+        is_end: true
+      pass:
+        text: >-
+          You feed the Hood back between your legs to whoever is behind you. It
+          goes from hand to hand where nobody can see it. The other two sides are
+          still heaving at the place where you were standing when a shout goes up
+          from your fire. Nobody knows who carried it the last yard, so Bassa
+          shares the purse out. Your part is two silver, and you get the first cup
+          from the barrel.
+        rewards:
+          gold: 0.2
+        is_end: true
+      down:
+        text: >-
+          You drop on top of the Hood and hold still. Twenty people land on you. The
+          sway can't move with you under it, and nobody can get the Hood out. At
+          dark Bassa calls it for nobody, and Brenna's barrel is shared three ways.
+          Tibba, the camp's midwife, looks at your ribs. "Cracked," she says. "Worth
+          it?" All three sides buy you a drink, which saves you three silver.
+        rewards:
+          gold: 0.3
+        is_end: true
+      walk:
+        text: >-
+          You tuck the Hood under one arm and walk. Nobody said anything about
+          walking. There are nine people hanging off you by the time you reach your
+          fire, and you put the Hood down beside it. Bassa says it's the shortest
+          Hood anyone has played, and he isn't sure it counts. Hedda says it counts.
+          The purse is five silver, and it's yours.
+        rewards:
+          gold: 0.5
+        is_end: true
+      jump:
+        text: >-
+          You jump straight up out of the sway with the Hood in your arms and come
+          down outside it. Then you walk to your fire, because you can't run with
+          it. The sway is still pushing at the place where you were. Bassa looks in
+          his head for a rule against jumping and doesn't find one. He gives you
+          the purse, which is four silver, and says there'll be a rule next year.
+        rewards:
+          gold: 0.4
+        is_end: true
+      under:
+        text: >-
+          You go down between the legs with the Hood inside your coat and come out
+          at the back of the sway. Nobody sees you leave. You walk to your fire and
+          sit down on the Hood. It's a good while before anyone in the sway notices
+          there's nothing in the middle. Bassa gives you the purse, which is four
+          silver. Totta, the old Warder with the stick, had money on you and gives
+          you one more.
+        rewards:
+          gold: 0.5
+        is_end: true
+
+  burning_boat:
+    name: 12. The Burning Boat
+    description: The highlanders burn a boat at the end of the first month, to send the old year off.
+    available_from: 2027-01-22
+    available_until: 2027-02-14
+    start_node: intro
+    nodes:
+      intro:
+        text: >-
+          At the end of the first month the highlanders burn a boat to send the old
+          year off. Geir, a highland spearman, has built one as long as a man out of
+          broken barrel staves. Before it burns, everyone puts in something from
+          the old year that they don't want following them into the new one. Asa,
+          the oldest of the highland women, is holding the boat steady. "What are
+          you sending off?" she asks.
+        choices:
+          - label: Something you did and wish you hadn't
+            next: regret
+          - label: Something that belonged to someone who died
+            next: keepsake
+          - label: Nothing
+            next: nothing
+          - label: Speak for the scouts who didn't come back
+            next: scouts
+            players: ["701403634184880129"]
+      regret:
+        text: >-
+          You say it into your closed fist, and then you open your hand inside the
+          boat. Asa doesn't ask what it was. "Most of it's that," she says.
+        choices:
+          - label: Follow the boat to the cliff
+            next: cliff
+      keepsake:
+        text: >-
+          You lay it in the bow. Asa looks at it, and then at you. "Then they go
+          with the fire and not with the cold," she says. "That's better."
+        choices:
+          - label: Follow the boat to the cliff
+            next: cliff
+      nothing:
+        text: >-
+          "Then you've had a better year than the rest of us," Asa says. She gives
+          you a torch to carry. "Somebody has to."
+        choices:
+          - label: Follow the boat to the cliff
+            next: cliff
+      scouts:
+        text: >-
+          You say Kelemvor's words over the boat for the three Warders who died in
+          the cave. Tova, the scout who came home, comes and puts her hand on the
+          bow while you say them. She keeps it there after you've finished.
+        choices:
+          - label: Follow the boat to the cliff
+            next: cliff
+      cliff:
+        text: >-
+          Four men carry the boat out of the gate by torchlight and set it down on
+          the edge of the cliff above the Wyrmway. The wind is getting up. The
+          torches go out one after another until there's one left, and it's yours.
+          Geir looks round at you.
+        choices:
+          - label: Shield the torch and carry it to the boat
+            next: torch
+          - label: Throw the torch
+            next: throw
+          - label: Tell them to push it over unlit
+            next: unlit
+          - label: Let the torch go out, and cast fire bolt
+            next: bolt
+            players: ["1327353808107475025"]
+      torch:
+        text: >-
+          You put your back to the wind and walk the torch to the boat inside your
+          cloak. The staves catch. Geir and the others push it over the edge, and it
+          burns all the way down into the Wyrmway. The highlanders cheer until it
+          goes out. Geir pulls a black nail out of the ashes on the lip of the cliff
+          and gives it to you. It's a keepsake, and it has no other use. The
+          highlanders get three silver together for the torch-bearer.
+        rewards:
+          gold: 0.3
+          items:
+            - Boat nail
+        is_end: true
+      throw:
+        text: >-
+          You throw the torch from where you stand. The wind takes it. It goes over
+          the boat, over the edge and down into the Wyrmway, and a long way below it
+          lands in something dry that burns for an hour. The boat is still on the
+          cliff. Geir lights it in the end with a tinderbox and his own cloak for a
+          windbreak. Nobody gets up a purse for you. Halla the brewer stands you
+          your supper anyway, which saves you a silver, and says the bottom of the
+          Wyrmway could do with a new year as well.
+        rewards:
+          gold: 0.1
+        is_end: true
+      unlit:
+        text: >-
+          They push the boat over unlit. It goes down into the dark, and you hear it
+          break on the rocks. Nobody cheers. "Then the old year's coming with us,"
+          Asa says. She thinks about it. "It was a poor year, but we know it." Geir
+          gives you one silver for carrying the torch, and tells you to keep your
+          hands in your cloak next time.
+        rewards:
+          gold: 0.1
+        is_end: true
+      bolt:
+        text: >-
+          You let the torch go out. Geir swears. You tell them to push, and as the
+          boat tips over the edge you say the words. The bolt hits it in the air and
+          it goes down into the Wyrmway burning from end to end. "She went up like
+          a torch," you tell Geir. The highlanders have never seen a boat lit on the
+          way down, and they get five silver together for you.
+        rewards:
+          gold: 0.5
+        is_end: true
